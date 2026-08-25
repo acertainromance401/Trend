@@ -1,0 +1,367 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09E05F9D242D8E2165797DB1 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 848D638D52F327B2E54FFB6F /* GoogleMobileAds */; };
+		17252E66DDA31CCC13BB6438 /* RankingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EBDD1C51785B98626625F9 /* RankingView.swift */; };
+		2840791D940AE6D4CC5A94EC /* TodayInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC3E76ECAD6373990A418597 /* TodayInputView.swift */; };
+		89FACCBEA0D236B170A4F628 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7390A407DF0FA449E6C6864 /* Models.swift */; };
+		8C094575EF086FDC5D3DB1DC /* KeywordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB79B90242B73BC9879FE33 /* KeywordStore.swift */; };
+		B8C42E6B36A0724578318BAB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782561D06A3B5F5A12BCD1CB /* ContentView.swift */; };
+		D5676FC46107482B31B94B63 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB695DDFF815D707A27719C6 /* BannerAdView.swift */; };
+		F09E0ECF69C6486422B84D53 /* CloudKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFE6D5E7697A138249123C4 /* CloudKitService.swift */; };
+		F9135B04F1ADD5F94E248F99 /* TrendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D81748DF5628F12013616B2 /* TrendApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D81748DF5628F12013616B2 /* TrendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendApp.swift; sourceTree = "<group>"; };
+		2EFE6D5E7697A138249123C4 /* CloudKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitService.swift; sourceTree = "<group>"; };
+		782561D06A3B5F5A12BCD1CB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		86EBDD1C51785B98626625F9 /* RankingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingView.swift; sourceTree = "<group>"; };
+		9DB79B90242B73BC9879FE33 /* KeywordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordStore.swift; sourceTree = "<group>"; };
+		AC3E76ECAD6373990A418597 /* TodayInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayInputView.swift; sourceTree = "<group>"; };
+		E7390A407DF0FA449E6C6864 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		EB695DDFF815D707A27719C6 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0B25D548E311435BA66819E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09E05F9D242D8E2165797DB1 /* GoogleMobileAds in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		61E5B144A6AD4A13CCCC9321 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				EB695DDFF815D707A27719C6 /* BannerAdView.swift */,
+				2EFE6D5E7697A138249123C4 /* CloudKitService.swift */,
+				782561D06A3B5F5A12BCD1CB /* ContentView.swift */,
+				9DB79B90242B73BC9879FE33 /* KeywordStore.swift */,
+				E7390A407DF0FA449E6C6864 /* Models.swift */,
+				86EBDD1C51785B98626625F9 /* RankingView.swift */,
+				AC3E76ECAD6373990A418597 /* TodayInputView.swift */,
+				0D81748DF5628F12013616B2 /* TrendApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9ACBAA5A0FC0C8AC702945CD = {
+			isa = PBXGroup;
+			children = (
+				61E5B144A6AD4A13CCCC9321 /* Sources */,
+				DECEB5CF18E617FBEC69B037 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DECEB5CF18E617FBEC69B037 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				843C6FAAF9E3EFF28F057B9D /* Trend.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		637257CE3ADA419CA182DFDE /* Trend */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4BDA87CA86DD5D15C794BB5 /* Build configuration list for PBXNativeTarget "Trend" */;
+			buildPhases = (
+				3B3D7BF56CF3F59B24D60E9B /* Sources */,
+				A0B25D548E311435BA66819E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Trend;
+			packageProductDependencies = (
+				848D638D52F327B2E54FFB6F /* GoogleMobileAds */,
+			);
+			productName = Trend;
+			productReference = 843C6FAAF9E3EFF28F057B9D /* Trend.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4EC4548DAD38ECFC66483AE9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					637257CE3ADA419CA182DFDE = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 48DAEAAE6085CAF15641C2F8 /* Build configuration list for PBXProject "Trend" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9ACBAA5A0FC0C8AC702945CD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				86B3884B7B20CBA3A1CB2B14 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DECEB5CF18E617FBEC69B037 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				637257CE3ADA419CA182DFDE /* Trend */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3B3D7BF56CF3F59B24D60E9B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5676FC46107482B31B94B63 /* BannerAdView.swift in Sources */,
+				F09E0ECF69C6486422B84D53 /* CloudKitService.swift in Sources */,
+				B8C42E6B36A0724578318BAB /* ContentView.swift in Sources */,
+				8C094575EF086FDC5D3DB1DC /* KeywordStore.swift in Sources */,
+				89FACCBEA0D236B170A4F628 /* Models.swift in Sources */,
+				17252E66DDA31CCC13BB6438 /* RankingView.swift in Sources */,
+				2840791D940AE6D4CC5A94EC /* TodayInputView.swift in Sources */,
+				F9135B04F1ADD5F94E248F99 /* TrendApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		74AADBAA3FA8C96B6BF0BFC2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		91F5D17DED7CE12EA799E160 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Trend;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trend.app.Trend;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BAB79AB6C438BF3C769F3E08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BD8FD13EF72C4A1368D6CE30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Trend;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trend.app.Trend;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		48DAEAAE6085CAF15641C2F8 /* Build configuration list for PBXProject "Trend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74AADBAA3FA8C96B6BF0BFC2 /* Debug */,
+				BAB79AB6C438BF3C769F3E08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4BDA87CA86DD5D15C794BB5 /* Build configuration list for PBXNativeTarget "Trend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD8FD13EF72C4A1368D6CE30 /* Debug */,
+				91F5D17DED7CE12EA799E160 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		86B3884B7B20CBA3A1CB2B14 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		848D638D52F327B2E54FFB6F /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 86B3884B7B20CBA3A1CB2B14 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4EC4548DAD38ECFC66483AE9 /* Project object */;
+}
