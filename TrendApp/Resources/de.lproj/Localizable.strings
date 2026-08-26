@@ -1,0 +1,20 @@
+/* TodayInputView 화면 문구 */
+"오늘 가장 관심 있는 것은?" = "Was interessiert dich heute am meisten?";
+"키워드를 입력하세요" = "Schlüsselwort eingeben";
+"검색" = "Senden";
+"하루 한번만 입력 가능하며 수정은 불가능 합니다" = "Du kannst nur einmal pro Tag senden, eine Bearbeitung ist nicht möglich";
+
+/* 제출 결과 오류 메시지 */
+"오늘은 이미 제출했습니다." = "Du hast heute bereits gesendet.";
+"키워드를 입력해주세요." = "Bitte gib ein Schlüsselwort ein.";
+"네트워크 오류로 제출하지 못했습니다. 다시 시도해주세요." = "Senden aufgrund eines Netzwerkfehlers fehlgeschlagen. Bitte versuche es erneut.";
+"iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요." = "iCloud-Anmeldung erforderlich. Bitte melde dich in den Einstellungen bei iCloud an.";
+"네트워크 상태를 확인할 수 없습니다." = "Netzwerkstatus konnte nicht überprüft werden.";
+
+/* 모더레이션 거부 사유 */
+"부적절한 콘텐츠로 판단되어 제출할 수 없습니다." = "Dieser Inhalt wurde als unangemessen eingestuft und kann nicht gesendet werden.";
+"개인정보로 보이는 내용은 제출할 수 없습니다." = "Inhalte, die wie persönliche Informationen aussehen, können nicht gesendet werden.";
+
+/* RankingView 누적 제출 횟수 (포맷 문자열) */
+"count_submitted_format" = "%d Mal gesendet";
+"count_short_format" = "%d";

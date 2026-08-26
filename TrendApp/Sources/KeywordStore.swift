@@ -18,6 +18,11 @@ final class KeywordStore: ObservableObject {
 
     let countryCode: String = Locale.current.region?.identifier ?? "KR"
 
+    /// App Store 스크린샷 촬영용 더미 데이터 모드.
+    /// Xcode 스킴의 "Arguments Passed On Launch"에 `-uiScreenshotMode`를 추가하면 활성화되며,
+    /// CloudKit 통신 없이 고정된 랭킹 데이터를 즉시 보여준다.
+    static let isScreenshotMode: Bool = ProcessInfo.processInfo.arguments.contains("-uiScreenshotMode")
+
     private let cloudKit = CloudKitService()
     private let defaults = UserDefaults.standard
     private let lastSubmissionKey = "trend.lastSubmissionDate"
@@ -41,6 +46,10 @@ final class KeywordStore: ObservableObject {
     ]
 
     init() {
+        if Self.isScreenshotMode {
+            loadScreenshotDummyData()
+            return
+        }
         loadLocalCache()
         Task { await refreshFromCloud() }
     }
@@ -61,6 +70,7 @@ final class KeywordStore: ObservableObject {
 
     /// 앱 실행/포그라운드 복귀 시 로컬 캐시와 CloudKit 상태를 맞추고 최신 랭킹을 불러온다.
     func refreshFromCloud() async {
+        guard !Self.isScreenshotMode else { return }
         isLoading = true
         defer { isLoading = false }
 
@@ -156,11 +166,11 @@ final class KeywordStore: ObservableObject {
             let status = try await cloudKit.accountStatus()
             guard status == .available else {
                 iCloudUnavailable = true
-                submissionError = "iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요."
+                submissionError = NSLocalizedString("iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요.", comment: "iCloud 로그인 필요 오류")
                 return .iCloudRequired
             }
         } catch {
-            submissionError = "네트워크 상태를 확인할 수 없습니다."
+            submissionError = NSLocalizedString("네트워크 상태를 확인할 수 없습니다.", comment: "계정 상태 확인 실패")
             return .networkError
         }
 
@@ -194,7 +204,7 @@ final class KeywordStore: ObservableObject {
             return .success
         } catch {
             print("🔴 [CloudKit] submit 실패: \(error)")
-            submissionError = "네트워크 오류로 제출하지 못했습니다. 다시 시도해주세요."
+            submissionError = NSLocalizedString("네트워크 오류로 제출하지 못했습니다. 다시 시도해주세요.", comment: "제출 네트워크 오류")
             return .networkError
         }
     }
@@ -203,10 +213,10 @@ final class KeywordStore: ObservableObject {
     /// 신고 기반 사후 검토(2단계)를 함께 사용한다.
     private func moderationReject(_ normalized: String) -> String? {
         for pattern in blockedPatterns where normalized.contains(pattern) {
-            return "부적절한 콘텐츠로 판단되어 제출할 수 없습니다."
+            return NSLocalizedString("부적절한 콘텐츠로 판단되어 제출할 수 없습니다.", comment: "모더레이션 거부 - 부적절한 콘텐츠")
         }
         if normalized.range(of: "^01[0-9]-?\\d{3,4}-?\\d{4}$", options: .regularExpression) != nil {
-            return "개인정보로 보이는 내용은 제출할 수 없습니다."
+            return NSLocalizedString("개인정보로 보이는 내용은 제출할 수 없습니다.", comment: "모더레이션 거부 - 개인정보")
         }
         return nil
     }
@@ -250,5 +260,34 @@ final class KeywordStore: ObservableObject {
         defaults.set(lastSubmissionDate, forKey: lastSubmissionKey)
         defaults.set(todaysKeywordNormalized, forKey: todaysKeywordNormalizedKey)
         defaults.set(todaysKeywordDisplay, forKey: todaysKeywordDisplayKey)
+    }
+
+    // MARK: - 스크린샷용 더미 데이터
+
+    /// (표시 텍스트, 누적 카운트, 어제 순위) — 카운트는 내림차순으로 정렬돼 있어야 의도한 순위가 나온다.
+    private func loadScreenshotDummyData() {
+        let dummy: [(display: String, count: Int, previousRank: Int?)] = [
+            ("아이유 신곡", 2453, 1),
+            ("폭염 특보", 2108, 4),
+            ("환율 전망", 1876, 2),
+            ("전기차 보조금", 1532, nil),
+            ("다이어트 챌린지", 1290, 3),
+            ("월드컵 예선", 1104, 7),
+            ("재택근무", 980, 6),
+            ("비트코인", 845, nil),
+            ("여름 휴가지", 712, 9),
+            ("가을 신상", 603, 8),
+        ]
+        keywords = dummy.map { item in
+            Keyword(
+                display: item.display,
+                normalized: KeywordNormalizer.normalize(item.display),
+                count: item.count,
+                previousRank: item.previousRank
+            )
+        }
+        todaysKeywordDisplay = "다이어트 챌린지"
+        todaysKeywordNormalized = KeywordNormalizer.normalize("다이어트 챌린지")
+        lastSubmissionDate = Date()
     }
 }

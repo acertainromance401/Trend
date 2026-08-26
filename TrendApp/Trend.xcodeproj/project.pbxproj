@@ -9,25 +9,44 @@
 /* Begin PBXBuildFile section */
 		09E05F9D242D8E2165797DB1 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 848D638D52F327B2E54FFB6F /* GoogleMobileAds */; };
 		17252E66DDA31CCC13BB6438 /* RankingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EBDD1C51785B98626625F9 /* RankingView.swift */; };
+		1C57BDAA0B7BCB2CA0C62080 /* WavyColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 362B26EAE12CEAA1357754F8 /* WavyColors.swift */; };
 		2840791D940AE6D4CC5A94EC /* TodayInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC3E76ECAD6373990A418597 /* TodayInputView.swift */; };
+		7D4B02BFB7BB3861C5BB35F5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */; };
+		83DB54C4FEB51A83A1AB8245 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B93A23781ECD937408ECCCE0 /* Localizable.strings */; };
+		88441FBDA10CD3186E23F50E /* WaveRipple.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AD129A8CF41071127BA803 /* WaveRipple.swift */; };
 		89FACCBEA0D236B170A4F628 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7390A407DF0FA449E6C6864 /* Models.swift */; };
 		8C094575EF086FDC5D3DB1DC /* KeywordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB79B90242B73BC9879FE33 /* KeywordStore.swift */; };
 		B8C42E6B36A0724578318BAB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782561D06A3B5F5A12BCD1CB /* ContentView.swift */; };
+		C08DAF5CFDDCBD118F006CB9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */; };
 		D5676FC46107482B31B94B63 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB695DDFF815D707A27719C6 /* BannerAdView.swift */; };
 		F09E0ECF69C6486422B84D53 /* CloudKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFE6D5E7697A138249123C4 /* CloudKitService.swift */; };
 		F9135B04F1ADD5F94E248F99 /* TrendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D81748DF5628F12013616B2 /* TrendApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		023EBBDAF78307304C9BF1DD /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0D81748DF5628F12013616B2 /* TrendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendApp.swift; sourceTree = "<group>"; };
+		28AD129A8CF41071127BA803 /* WaveRipple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveRipple.swift; sourceTree = "<group>"; };
 		2EFE6D5E7697A138249123C4 /* CloudKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitService.swift; sourceTree = "<group>"; };
+		362B26EAE12CEAA1357754F8 /* WavyColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavyColors.swift; sourceTree = "<group>"; };
+		38A964451D441BC475C91343 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		4EBCA11F4AD20F4DFF3B9B8B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		6422E672CC85CDE9E108B8C3 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		731DB9611032066107FCE9D1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		782561D06A3B5F5A12BCD1CB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		82D2663BBA0A6E3F12C6A288 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		86EBDD1C51785B98626625F9 /* RankingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingView.swift; sourceTree = "<group>"; };
+		904F81EC954CE0B13A1DB31A /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9DB79B90242B73BC9879FE33 /* KeywordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordStore.swift; sourceTree = "<group>"; };
 		AC3E76ECAD6373990A418597 /* TodayInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayInputView.swift; sourceTree = "<group>"; };
+		AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D5EB7E7FF34EB568FD231D7E /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DD8689E81A57615A769610B9 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E7390A407DF0FA449E6C6864 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		E88857823F280289F097127C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EB695DDFF815D707A27719C6 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
+		FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +72,8 @@
 				86EBDD1C51785B98626625F9 /* RankingView.swift */,
 				AC3E76ECAD6373990A418597 /* TodayInputView.swift */,
 				0D81748DF5628F12013616B2 /* TrendApp.swift */,
+				28AD129A8CF41071127BA803 /* WaveRipple.swift */,
+				362B26EAE12CEAA1357754F8 /* WavyColors.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -60,9 +81,20 @@
 		9ACBAA5A0FC0C8AC702945CD = {
 			isa = PBXGroup;
 			children = (
+				DABEFEFAED494471DBE3A041 /* Resources */,
 				61E5B144A6AD4A13CCCC9321 /* Sources */,
 				DECEB5CF18E617FBEC69B037 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		DABEFEFAED494471DBE3A041 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */,
+				FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */,
+				B93A23781ECD937408ECCCE0 /* Localizable.strings */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		DECEB5CF18E617FBEC69B037 /* Products */ = {
@@ -81,6 +113,7 @@
 			buildConfigurationList = A4BDA87CA86DD5D15C794BB5 /* Build configuration list for PBXNativeTarget "Trend" */;
 			buildPhases = (
 				3B3D7BF56CF3F59B24D60E9B /* Sources */,
+				AD92097C95D44D74F1FCDDF7 /* Resources */,
 				A0B25D548E311435BA66819E /* Frameworks */,
 			);
 			buildRules = (
@@ -105,16 +138,26 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					637257CE3ADA419CA182DFDE = {
+						DevelopmentTeam = VQZUAA6R4Z;
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
 			buildConfigurationList = 48DAEAAE6085CAF15641C2F8 /* Build configuration list for PBXProject "Trend" */;
-			developmentRegion = en;
+			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
+				de,
 				en,
+				es,
+				fr,
+				ja,
+				ko,
+				"pt-BR",
+				ru,
+				"zh-Hans",
 			);
 			mainGroup = 9ACBAA5A0FC0C8AC702945CD;
 			minimizedProjectReferenceProxies = 1;
@@ -131,6 +174,19 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		AD92097C95D44D74F1FCDDF7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C08DAF5CFDDCBD118F006CB9 /* Assets.xcassets in Resources */,
+				83DB54C4FEB51A83A1AB8245 /* Localizable.strings in Resources */,
+				7D4B02BFB7BB3861C5BB35F5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		3B3D7BF56CF3F59B24D60E9B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -144,10 +200,32 @@
 				17252E66DDA31CCC13BB6438 /* RankingView.swift in Sources */,
 				2840791D940AE6D4CC5A94EC /* TodayInputView.swift in Sources */,
 				F9135B04F1ADD5F94E248F99 /* TrendApp.swift in Sources */,
+				88441FBDA10CD3186E23F50E /* WaveRipple.swift in Sources */,
+				1C57BDAA0B7BCB2CA0C62080 /* WavyColors.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		B93A23781ECD937408ECCCE0 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DD8689E81A57615A769610B9 /* ar */,
+				E88857823F280289F097127C /* de */,
+				82D2663BBA0A6E3F12C6A288 /* en */,
+				023EBBDAF78307304C9BF1DD /* es */,
+				904F81EC954CE0B13A1DB31A /* fr */,
+				731DB9611032066107FCE9D1 /* ja */,
+				D5EB7E7FF34EB568FD231D7E /* ko */,
+				38A964451D441BC475C91343 /* pt-BR */,
+				6422E672CC85CDE9E108B8C3 /* ru */,
+				4EBCA11F4AD20F4DFF3B9B8B /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		74AADBAA3FA8C96B6BF0BFC2 /* Debug */ = {
@@ -217,14 +295,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
+				DEVELOPMENT_TEAM = VQZUAA6R4Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Trend;
+				INFOPLIST_KEY_CFBundleDisplayName = WAVY;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -299,14 +378,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
+				DEVELOPMENT_TEAM = VQZUAA6R4Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Trend;
+				INFOPLIST_KEY_CFBundleDisplayName = WAVY;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

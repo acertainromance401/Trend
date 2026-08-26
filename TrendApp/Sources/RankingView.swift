@@ -7,10 +7,10 @@ struct RankingView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text("TODAY")
+                    Text("WAVY")
                         .font(.system(size: 14, weight: .semibold))
                         .kerning(3)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(WavyColors.primary)
                         .padding(.top, 24)
 
                     if let mine = store.myRankedKeyword {
@@ -19,9 +19,9 @@ struct RankingView: View {
 
                     Divider()
 
-                    Text("오늘의 TREND")
+                    Text("TODAY'S WAVE")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(WavyColors.secondaryText)
 
                     VStack(spacing: 0) {
                         ForEach(store.rankedKeywords) { item in
@@ -37,28 +37,44 @@ struct RankingView: View {
             }
             .refreshable { await store.refreshFromCloud() }
 
-            Divider()
-            BannerAdView()
-                .frame(height: 50)
+            if !KeywordStore.isScreenshotMode {
+                Divider()
+                BannerAdView()
+                    .frame(height: 50)
+            }
         }
-        .background(Color(.systemBackground))
+        .background(WavyColors.background)
     }
 
     @ViewBuilder
     private func myKeywordCard(_ item: RankedKeyword) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("내 키워드")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
+            Text("YOUR WAVE")
+                .font(.system(size: 13, weight: .semibold))
+                .kerning(1)
+                .foregroundStyle(WavyColors.secondaryText)
             Text(item.display)
                 .font(.system(size: 24, weight: .bold))
+                .foregroundStyle(WavyColors.text)
 
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text("#\(item.rank)")
                     .font(.system(size: 48, weight: .heavy))
+                    .foregroundStyle(WavyColors.text)
+                    .contentTransition(.numericText(value: Double(item.rank)))
+                    .animation(.spring(response: 0.45, dampingFraction: 0.75), value: item.rank)
                 trendLabel(item.trend)
                     .font(.system(size: 18, weight: .semibold))
             }
+
+            Text(verbatim: String(
+                format: NSLocalizedString("count_submitted_format", value: "%d회 제출됨", comment: "누적 제출 횟수 (YOUR WAVE 카드)"),
+                item.count
+            ))
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(WavyColors.secondaryText)
+                .contentTransition(.numericText(value: Double(item.count)))
+                .animation(.spring(response: 0.45, dampingFraction: 0.75), value: item.count)
         }
     }
 
@@ -67,21 +83,37 @@ struct RankingView: View {
         HStack(spacing: 12) {
             Text("\(item.rank)")
                 .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(WavyColors.text)
                 .frame(width: 28, alignment: .leading)
+                .contentTransition(.numericText(value: Double(item.rank)))
+                .animation(.spring(response: 0.45, dampingFraction: 0.75), value: item.rank)
 
             HStack(spacing: 4) {
                 if isMine {
                     Text("★")
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(WavyColors.primary)
                 }
                 Text(item.display)
                     .font(.system(size: 16, weight: isMine ? .bold : .regular))
+                    .foregroundStyle(WavyColors.text)
             }
 
             Spacer()
 
+            Text(verbatim: String(
+                format: NSLocalizedString("count_short_format", value: "%d회", comment: "누적 제출 횟수 (리스트 항목)"),
+                item.count
+            ))
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(WavyColors.secondaryText)
+                .contentTransition(.numericText(value: Double(item.count)))
+                .animation(.spring(response: 0.45, dampingFraction: 0.75), value: item.count)
+
             trendLabel(item.trend)
                 .font(.system(size: 14, weight: .medium))
+                .lineLimit(1)
+                .fixedSize()
+                .frame(minWidth: 44, alignment: .trailing)
         }
         .padding(.vertical, 12)
     }
@@ -90,13 +122,24 @@ struct RankingView: View {
     private func trendLabel(_ trend: RankedKeyword.Trend) -> some View {
         switch trend {
         case .up(let delta):
-            Text("▲\(delta)").foregroundStyle(.red)
+            Text("▲\(delta)").foregroundStyle(WavyColors.rising)
         case .down(let delta):
-            Text("▼\(delta)").foregroundStyle(.blue)
+            Text("▼\(delta)").foregroundStyle(WavyColors.falling)
         case .same:
-            Text("─").foregroundStyle(.secondary)
+            Text("─").foregroundStyle(WavyColors.secondaryText)
         case .new:
-            Text("NEW").foregroundStyle(.green)
+            HStack(spacing: 2) {
+                ZStack {
+                    WaveRipple()
+                    Circle()
+                        .fill(WavyColors.primary)
+                        .frame(width: 5, height: 5)
+                }
+                .frame(width: 14, height: 14)
+                Text("NEW")
+                    .fixedSize()
+                    .foregroundStyle(WavyColors.primary)
+            }
         }
     }
 }

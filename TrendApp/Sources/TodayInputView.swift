@@ -12,25 +12,36 @@ struct TodayInputView: View {
             Spacer()
 
             VStack(spacing: 8) {
-                Text("TREND")
+                Text("WAVY")
                     .font(.system(size: 16, weight: .semibold))
                     .kerning(4)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(WavyColors.primary)
+
+                Text("See what's moving.")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(WavyColors.secondaryText)
 
                 Text("오늘 가장 관심 있는 것은?")
                     .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(WavyColors.text)
                     .multilineTextAlignment(.center)
+                    .padding(.top, 8)
             }
 
             VStack(spacing: 12) {
                 TextField("키워드를 입력하세요", text: $input)
                     .textFieldStyle(.plain)
                     .font(.system(size: 18))
+                    .foregroundStyle(WavyColors.text)
                     .padding(.vertical, 14)
                     .padding(.horizontal, 16)
                     .background(
                         RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(Color.primary.opacity(0.15), lineWidth: 1)
+                            .fill(WavyColors.card)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .strokeBorder(WavyColors.secondaryText.opacity(0.25), lineWidth: 1)
                     )
                     .focused($isFocused)
                     .submitLabel(.search)
@@ -39,36 +50,40 @@ struct TodayInputView: View {
                 if let errorMessage {
                     Text(errorMessage)
                         .font(.system(size: 13))
-                        .foregroundStyle(.red)
+                        .foregroundStyle(WavyColors.falling)
                 }
 
                 Button(action: submit) {
                     if isSubmitting {
                         ProgressView()
-                            .tint(Color(.systemBackground))
+                            .tint(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(Color.primary)
+                            .background(WavyColors.primary)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     } else {
                         Text("검색")
                             .font(.system(size: 17, weight: .semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(Color.primary)
-                            .foregroundStyle(Color(.systemBackground))
+                            .background(WavyColors.primary)
+                            .foregroundStyle(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                 }
                 .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || isSubmitting)
                 .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)
+
+                Text("하루 한번만 입력 가능하며 수정은 불가능 합니다")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(WavyColors.secondaryText)
             }
             .padding(.horizontal, 32)
 
             Spacer()
             Spacer()
         }
-        .background(Color(.systemBackground))
+        .background(WavyColors.background)
     }
 
     private func submit() {
@@ -82,15 +97,15 @@ struct TodayInputView: View {
             case .success:
                 errorMessage = nil
             case .alreadySubmittedToday:
-                errorMessage = "오늘은 이미 제출했습니다."
+                errorMessage = NSLocalizedString("오늘은 이미 제출했습니다.", comment: "이미 제출됨 오류")
             case .rejected(let reason):
                 errorMessage = reason
             case .empty:
-                errorMessage = "키워드를 입력해주세요."
+                errorMessage = NSLocalizedString("키워드를 입력해주세요.", comment: "빈 입력 오류")
             case .networkError:
-                errorMessage = "네트워크 오류로 제출하지 못했습니다. 다시 시도해주세요."
+                errorMessage = NSLocalizedString("네트워크 오류로 제출하지 못했습니다. 다시 시도해주세요.", comment: "네트워크 오류")
             case .iCloudRequired:
-                errorMessage = "iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요."
+                errorMessage = NSLocalizedString("iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요.", comment: "iCloud 로그인 필요 오류")
             }
         }
     }
