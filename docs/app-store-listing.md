@@ -1,16 +1,164 @@
-# App Store Connect 등록 초안
+# App Store Connect 등록 정보 (전 세계 배포 기준)
 
-## 기본 정보
-- **앱 이름 (App Name)**: WAVY
-- **부제 (Subtitle, 30자 이내)**: 오늘 가장 관심 있는 한 단어
-- **카테고리**: 소셜 네트워킹 (Social Networking) 또는 라이프스타일 (Lifestyle)
-- **연령 등급**: 4+ (폭력/선정성 콘텐츠 없음, 단 사용자 생성 콘텐츠(UGC) 포함으로 인해 심사 시 "사용자 생성 콘텐츠" 항목 체크 필요)
+앱 이름은 "WAVY"가 단독으로는 이미 사용 중이라 App Store Connect에서 거부되었으나,
+**"WAVY-Today's Wave"**로 확정하여 등록합니다. (앱 내부 `CFBundleDisplayName`은 "WAVY" 그대로 유지 — App Store 상 이름과 홈 화면 표시 이름은 서로 독립적이라 문제 없음)
 
-## 설명 (Description)
+---
+
+## 1. 가격 및 배포 (Pricing and Availability)
+
+| 항목 | 값 |
+| --- | --- |
+| 가격 (Price) | 무료 (Free) |
+| 배포 국가/지역 | 전체 국가 (모든 App Store 지역에서 사용 가능하도록 전체 선택) |
+| 사전 주문 | 사용 안 함 |
+
+## 2. 기본 정보 (App Information)
+
+| 항목 | 값 |
+| --- | --- |
+| 앱 이름 (Name, 30자 이내) | WAVY-Today's Wave |
+| 부제 (Subtitle, 30자 이내) | Today's one-word trend |
+| 기본 언어 (Primary Language) | English (U.S.) |
+| 카테고리 (Primary Category) | Social Networking |
+| 카테고리 (Secondary Category, 선택) | Lifestyle |
+| Copyright | `2026 JaeHyun Lim` |
+| SKU | `com.trend.app.Trend` |
+| 번들 ID | com.trend.app.Trend |
+
+## 3. 연락처 / URL (App Review 및 지원 정보 공통)
+
+| 항목 | 값 |
+| --- | --- |
+| 개인정보처리방침 URL (Privacy Policy URL) | `https://acertainromance401.github.io/Trend/privacy-policy.html` |
+| 지원 URL (Support URL) | `https://github.com/acertainromance401/Trend/issues` |
+| 마케팅 URL (Marketing URL, 선택) | 비워둠 |
+| 지원 연락처 이메일 | `acertainromance401@gmail.com` |
+| App Review 담당자 연락처 (이름/전화/이메일) | JaeHyun Lim / (본인 전화번호 입력) / `acertainromance401@gmail.com` |
+
+## 4. App Review 정보 (App Review Information → Notes)
+
+```text
+This app lets users submit one keyword per day and view a real-time ranking of
+today's most-submitted keywords, backed by CloudKit (Public Database).
+
+- Submitting a keyword requires the test device to be signed into iCloud
+  (Settings > [Your Name]). If iCloud is not signed in, the app shows a clear
+  in-app message ("iCloud sign-in required") instead of crashing. The ranking
+  is unlocked after a successful daily submission, so a first-time user who is
+  not signed into iCloud cannot proceed to the ranking screen.
+- User-generated content: the submitted keyword is free-text input. A basic
+  blocklist + phone-number pattern filter is applied client-side before
+  submission. There is currently no in-app reporting/blocking flow for
+  already-submitted content.
+- No account creation or third-party login is required; identity is derived
+  from the device's iCloud account solely to enforce "one submission per day
+  per user."
+- Contains banner ads via Google AdMob (GoogleMobileAds SDK) and an
+  App Tracking Transparency (ATT) prompt on first launch for personalized ads.
 ```
+
+## 5. 앱 개인정보 보호 (App Privacy / Nutrition Label) 체크리스트
+
+App Store Connect → App Privacy 설문에서 아래와 같이 답변합니다 (`PrivacyInfo.xcprivacy` 선언과 일치):
+
+| 데이터 유형 | 수집 여부 | 용도 | 사용자 추적 연결 |
+| --- | --- | --- | --- |
+| 기기 ID (Device ID / Advertising ID) | 수집함 | 타사 광고(Third-Party Advertising), 광고 또는 마케팅(Advertising or Marketing) | 예 (Used for Tracking) — AdMob |
+| 사용자 ID (User ID, iCloud 기반 익명 식별자) | 수집함 | 앱 기능(App Functionality) — 일일 제출 제한 목적 | 아니요 |
+| 기타 사용자 콘텐츠 (제출한 키워드 텍스트) | 수집함 | 앱 기능(App Functionality) | 아니요 |
+| 위치, 연락처, 결제 정보 등 | 수집 안 함 | - | - |
+
+- "Data Used to Track You" 섹션: **예** (AdMob 광고 식별자) → ATT 프롬프트 이미 구현됨 (`NSUserTrackingUsageDescription`).
+- "Data Linked to You": 사용자 ID(익명)는 계정에 연결되지만 실명/이메일 등 개인 식별 정보는 아님.
+
+## 6. 연령 등급 (Age Rating) — 설문 답변표
+
+App Store Connect → App Information → Age Rating → "Set Age Rating" 설문에서 아래 표 그대로 답변하면 됩니다.
+(WAVY-Today's Wave에는 폭력/선정성/도박/공포 등 콘텐츠가 전혀 없고, 유일하게 해당되는 항목은 자유 텍스트 키워드 제출(UGC)뿐입니다.)
+
+| 설문 항목 | 답변 |
+| --- | --- |
+| Cartoon or Fantasy Violence | None |
+| Realistic Violence | None |
+| Prolonged Graphic or Sadistic Realistic Violence | None |
+| Sexual Content or Nudity | None |
+| Graphic Sexual Content or Nudity | None |
+| Profanity or Crude Humor | None |
+| Alcohol, Tobacco, or Drug Use or References | None |
+| Mature/Suggestive Themes | None |
+| Horror/Fear Themes | None |
+| Medical/Treatment Information | None |
+| Gambling and Contests (실제 도박/경품 추첨 기능) | None |
+| Simulated Gambling | None |
+| Unrestricted Web Access (앱 내 웹뷰로 임의 웹사이트 접속 가능 여부) | No |
+| Messaging / User-to-User Communication (1:1 메시지·채팅 기능) | No |
+| **User-Generated Content** (자유 텍스트 게시/공유 기능) | **Yes** |
+| Contests (자체 경품 이벤트 운영 여부) | No |
+
+- 위 답변대로 하면 UGC=Yes 하나만 체크되고 나머지는 전부 None/No이므로, Apple이 자동 산정하는 등급은 보통 **4+ 또는 12+ 수준**에서 결정됩니다 (UGC 단독 항목은 폭력/선정성 항목처럼 자동으로 17+를 강제하지 않으며, 등급은 Apple 시스템이 조합해 산정 — 콘텐츠 필터/신고 기능이 없다는 점이 반영되어 12+로 나올 가능성이 있음).
+- 최종 등급은 App Store Connect가 위 답변을 조합해 자동 계산하므로, 저장 후 표시되는 결과를 그대로 확인하시면 됩니다. 만약 예상보다 높은 등급(17+)이 나오면, 저에게 알려주시면 신고/차단 기능 추가 여부를 함께 검토하겠습니다.
+
+## 6.5 EU 디지털서비스법(DSA) — Trader 상태 신고
+
+App Store Connect → **Business** (또는 계약/세금/은행 정보 근처) 탭에 "Are you a trader according to the EU Digital Services Act (DSA)?" 질문이 있습니다.
+전 세계(EU 포함) 배포를 선택하셨으므로 이 항목을 반드시 답변해야 EU 스토어에 노출됩니다.
+
+**Apple의 Trader 정의**: 자신의 사업(trade)·직업(profession) 목적으로 계약 상대방에게 행위하는 자연인 또는 법인.
+
+| 본인 상황 | 참고 |
+| --- | --- |
+| Apple Developer 계정: **Individual(개인)** | 사업자 등록 없이 개인 자격으로 앱을 배포 |
+| 수익 모델: **AdMob 배너 광고** | 광고 수익이 있다는 사실만으로 자동으로 Trader가 되는 것은 아니며, Apple은 "사업/직업 목적의 상거래 행위 여부"를 기준으로 함 |
+| 사업자등록/법인 없음 | 일반적으로 **비사업자(Not a trader)**로 신고하는 것이 개인 개발자의 통상적인 케이스 |
+
+- 이 판단은 **법적 자기신고**이므로 최종 결정은 본인이 해야 합니다. 대체로 "사업자 등록 없이 개인 명의로, 부업/취미 성격으로 앱을 배포하고 AdMob 광고 수익만 있는 경우" → **"No, I am not a trader"**로 답변하는 개인 개발자가 많습니다.
+- **"Not a trader"**로 답변하면: EU 상거래자 의무(사업자명·주소·연락처 등 추가 공개 정보) 없이 배포 가능.
+- **"Trader"**로 답변하면: 상호명, 사업자 주소, 이메일/전화, 사업자등록번호 등 추가 정보를 입력해야 하며, 이 정보가 EU 소비자에게 공개됩니다.
+- 나중에 사업자 등록을 하거나 매출이 커지면 이 설정은 App Store Connect에서 언제든 변경 가능합니다.
+
+## 7. 설명 / 키워드 / 홍보 텍스트 — 언어별
+
+### 🇺🇸 English (Primary)
+
+#### Description
+
+```text
+Leave today's one keyword — see what the world is thinking about right now.
+
+WAVY-Today's Wave is a minimalist ranking app that shows the keyword people
+care about most, updated in real time throughout the day.
+
+- Submit exactly one keyword per day
+- See today's Top keywords ranked in real time
+- Instantly find out where your keyword ranks
+- Track rank changes (▲▼) compared to yesterday
+- No sign-up — just start with your iCloud account
+
+No clutter, no feed, no likes. Just one word, once a day.
+```
+
+#### Keywords (100 chars max, comma-separated, no spaces)
+
+```text
+trend,keyword,ranking,today,wave,realtime,poll,interest,viral,daily
+```
+
+#### Promotional Text (170 chars max)
+
+```text
+What's everyone thinking about right now? Check today's Top keyword ranking on WAVY.
+```
+
+### 🇰🇷 한국어 (Korean)
+
+#### 설명
+
+```text
 매일 딱 하나의 키워드로 지금 이 순간 가장 관심 있는 것을 남겨보세요.
 
-WAVY는 오늘 하루, 사람들이 가장 많이 생각하는 키워드가 무엇인지 보여주는 초미니멀 랭킹 앱입니다.
+WAVY-Today's Wave는 오늘 하루, 사람들이 가장 많이 생각하는 키워드가 무엇인지 실시간으로 보여주는
+초미니멀 랭킹 앱입니다.
 
 - 하루에 딱 한 번, 키워드 하나만 입력
 - 실시간으로 집계되는 오늘의 TOP 키워드 랭킹
@@ -21,29 +169,64 @@ WAVY는 오늘 하루, 사람들이 가장 많이 생각하는 키워드가 무�
 복잡한 설정 없이, 오늘 당신의 관심사를 한 단어로 남겨보세요.
 ```
 
-## 키워드 (Keywords, 100자 이내, 쉼표 구분)
-```
+#### 키워드
+
+```text
 웨이비,트렌드,키워드,랭킹,오늘,관심사,실시간,인기검색어,화제,투표
 ```
 
-## 홍보 텍스트 (Promotional Text, 170자 이내, 언제든 수정 가능)
-```
+#### 홍보 텍스트
+
+```text
 지금 이 순간 사람들이 가장 관심있는 키워드는? 오늘의 WAVY에서 확인하세요.
 ```
 
-## 필수 URL
-| 항목 | 값 |
-|---|---|
-| 개인정보처리방침 URL | `https://acertainromance401.github.io/Trend/privacy-policy.html` (GitHub Pages 활성화 후) |
-| 지원(Support) URL | 위와 동일 저장소의 README 또는 별도 문의 페이지 |
-| 마케팅 URL (선택) | 없어도 무방 |
+### 🇯🇵 日本語 (Japanese)
 
-## 스크린샷 요구 사양 (필수)
-- 6.9형(아이폰 16 Pro Max 등) 또는 6.7형 기기 스크린샷 최소 1장 이상 (최신 필수 사이즈는 App Store Connect에서 최종 확인)
-- 5.5형(구형 대응, 선택)
-- 최소 1장 ~ 최대 10장, PNG/JPEG
+#### 説明
 
-## 심사(Review) 관련 참고사항
-- 앱이 iCloud 로그인을 요구하므로, 심사팀이 테스트할 수 있는 iCloud 데모 계정 정보를 "App Review 정보"란에 남길 필요는 없음(심사팀은 자체 Apple ID로 테스트 가능) — 단, "iCloud 로그인이 안 되어 있으면 제출이 막힌다"는 점을 리뷰 노트에 간단히 설명해두면 반려 위험을 줄일 수 있음
-- 사용자 생성 콘텐츠(키워드 자유 입력)가 있으므로 "부적절한 콘텐츠 신고/차단 기능"에 대한 질문을 받을 수 있음 — 현재 기본적인 금칙어 필터만 있다는 점 인지 필요 (심사 반려 가능성 있음, 신고 기능 추가 고려)
-- AdMob 광고 SDK 포함 → "데이터 수집" 섹션(App Privacy / Nutrition Label)에서 광고 식별자 수집 항목을 정확히 기재해야 함
+```text
+今日のたった一言で、今この瞬間みんなが気にしていることを残そう。
+
+WAVY-Today's Waveは、その日に人々が最も多く考えているキーワードをリアルタイムで
+見せるミニマルなランキングアプリです。
+
+- 1日に1回だけ、キーワードを1つ入力
+- リアルタイムで集計される今日のTOPキーワードランキング
+- 自分のキーワードが何位かすぐ確認
+- 昨日との順位変動(▲▼)を表示
+- 会員登録不要、iCloudアカウントですぐ開始
+
+複雑な設定なしに、今日のあなたの関心を一言で残してみましょう。
+```
+
+#### キーワード
+
+```text
+トレンド,キーワード,ランキング,今日,ウェーブ,リアルタイム,投票,話題,検索,人気
+```
+
+#### プロモーションテキスト
+
+```text
+今この瞬間、みんなが一番気にしているキーワードは？WAVYで今すぐチェック。
+```
+
+> 나머지 7개 언어(zh-Hans, es, fr, de, pt-BR, ru, ar)는 앱 내 UI(`Localizable.strings`)는 이미 번역되어 있으나,
+> App Store Connect 메타데이터(설명/키워드/홍보 텍스트)는 선택 사항입니다. 필요 시 동일한 톤으로 추가 번역 요청하면 됩니다.
+
+## 8. 스크린샷
+
+- 준비 완료: 저장소의 `docs/app-store-screenshots-6.5/` 폴더에 1284×2778 사이즈 3장 저장됨.
+- 6.7"/6.5" 디스플레이 슬롯에 업로드. 6.9"(iPhone 16 Pro Max) 슬롯이 별도로 필수 요구되는 경우, 같은 시뮬레이터로 1320×2868 사이즈를 추가로 준비.
+
+## 9. 최종 제출 전 체크리스트
+
+- [x] App Store Connect 앱 이름 확정: WAVY-Today's Wave
+- [ ] 위 App Privacy 설문 답변 입력
+- [ ] 연령 등급 설문에서 User-Generated Content = Yes로 답변
+- [ ] EU DSA Trader 상태 신고 (Business 탭)
+- [ ] Review Notes에 4번 항목 붙여넣기
+- [ ] 스크린샷 업로드 (6.7"/6.5" 필수, 6.9" 요구 시 추가)
+- [ ] 빌드 선택 (버전 1.0.0, 빌드 6)
+- [ ] 가격: 무료, 배포 국가: 전체

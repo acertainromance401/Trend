@@ -30,9 +30,11 @@ targets:
     info:
       path: Info.plist
       properties:
-        # AdMob 테스트용 App ID (구글 공식 테스트 ID). 실제 출시 전 본인 계정의 App ID로 교체할 것.
-        GADApplicationIdentifier: "ca-app-pub-3940256099942544~1458002511"
+        # AdMob 실제 App ID (2026-08-27 발급)
+        GADApplicationIdentifier: "ca-app-pub-6075450954432570~6924823344"
         NSUserTrackingUsageDescription: "맞춤형 광고 제공을 위해 활동 데이터를 사용합니다."
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleLocalizations:
           - ko
           - en
@@ -61,8 +63,8 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: VQZUAA6R4Z
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "6"
         CODE_SIGN_ENTITLEMENTS: Trend.entitlements
         SUPPORTS_MACCATALYST: "NO"
     scheme:

@@ -35,7 +35,7 @@
 		731DB9611032066107FCE9D1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		782561D06A3B5F5A12BCD1CB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		82D2663BBA0A6E3F12C6A288 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		86EBDD1C51785B98626625F9 /* RankingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingView.swift; sourceTree = "<group>"; };
 		904F81EC954CE0B13A1DB31A /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9DB79B90242B73BC9879FE33 /* KeywordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordStore.swift; sourceTree = "<group>"; };
@@ -46,7 +46,7 @@
 		E7390A407DF0FA449E6C6864 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		E88857823F280289F097127C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EB695DDFF815D707A27719C6 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
-		FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,7 +138,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					637257CE3ADA419CA182DFDE = {
-						DevelopmentTeam = VQZUAA6R4Z;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -299,8 +298,8 @@
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VQZUAA6R4Z;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = WAVY;
@@ -309,7 +308,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.trend.app.Trend;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -382,8 +381,8 @@
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VQZUAA6R4Z;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = WAVY;
@@ -392,7 +391,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.trend.app.Trend;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;

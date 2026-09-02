@@ -4,8 +4,8 @@ import GoogleMobileAds
 /// AdMob 배너 광고 뷰. 화면 너비에 맞춰 Adaptive Banner 크기를 사용한다.
 /// 개발 단계에서는 반드시 구글 공식 테스트 광고 단위 ID를 사용한다.
 struct BannerAdView: UIViewRepresentable {
-    /// 실제 출시 전에는 본인 AdMob 계정에서 발급한 광고 단위 ID로 교체해야 한다.
-    var adUnitID: String = "ca-app-pub-3940256099942544/2934735716"
+    /// 실제 출시용 AdMob 광고 단위 ID (2026-08-27 발급, RankingView_Banner).
+    var adUnitID: String = "ca-app-pub-6075450954432570/5611741670"
 
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView()

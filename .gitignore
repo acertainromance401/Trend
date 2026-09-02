@@ -1,0 +1,33 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+
+# macOS
+.DS_Store
+
+# Secrets & credentials (never commit these)
+*.p12
+*.cer
+*.mobileprovision
+*.pem
+.env
+.env.local
+.env.*.local
+secrets.plist
+*-Info-Private.plist
+GoogleService-Info.plist
+Config.local.xcconfig
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
