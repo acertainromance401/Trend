@@ -8,7 +8,7 @@
 
 | 서비스 | 용도 | 운영 위치 |
 | --- | --- | --- |
-| Apple CloudKit Public Database | 제출 기록 및 국가별 일간 집계 | CloudKit Dashboard |
+| Apple CloudKit Public Database | 제출 기록 및 국가별 일간 랭킹 원본 | CloudKit Dashboard |
 | Google AdMob | 순위 화면 배너 광고 | Google AdMob Console |
 | App Store Connect | 빌드, 심사, 개인정보 답변, 배포 | App Store Connect |
 | GitHub Pages | 개인정보처리방침 공개 | `docs/privacy-policy.html` |
@@ -29,7 +29,7 @@
 ### CloudKit
 
 - [ ] Development 스키마 변경을 Production에 배포
-- [ ] `KeywordCount.countryCode`, `dateKey`의 Queryable 인덱스 확인
+- [ ] `DailySubmission.countryCode`, `dateKey`의 Queryable 인덱스 확인
 - [ ] Production Security Roles 검토
 - [ ] TestFlight에서 첫 제출, 중복 제출 차단, 오늘·어제 순위 조회 확인
 - [ ] iCloud 미로그인 및 네트워크 오류 상태 확인
@@ -73,7 +73,7 @@
 | 제출 시각과 키워드 캐시 | 앱 동작 | 빠른 화면 복원 | 기기 UserDefaults |
 | 광고 식별자 및 광고 데이터 | 기기와 광고 상호작용 | 광고 및 측정 | Google Mobile Ads SDK |
 
-사용자가 앱을 삭제하면 UserDefaults 캐시는 삭제되지만 CloudKit Public Database의 제출 및 집계 레코드는 자동으로 삭제되지 않는다.
+사용자가 앱을 삭제하면 UserDefaults 캐시는 삭제되지만 CloudKit Public Database의 제출 레코드는 자동으로 삭제되지 않는다.
 
 ## 6. 콘텐츠 운영
 
@@ -81,7 +81,7 @@
 
 - 지원 이메일 또는 GitHub Issues를 통한 삭제·신고 접수
 - 신고 대상의 국가 코드, 날짜, 표시 키워드 기록
-- CloudKit Dashboard에서 원본 제출과 집계 레코드 확인
+- CloudKit Dashboard에서 원본 제출 레코드 확인
 - 명백한 개인정보, 괴롭힘, 혐오 콘텐츠의 숨김 또는 삭제
 - 반복 패턴을 클라이언트 차단 목록에 반영하되 일반 욕설과 비판 표현을 과도하게 차단하지 않음
 - 처리 결과 및 정책 변경 기록
@@ -93,7 +93,7 @@
 별도 관측 시스템은 아직 없다. CloudKit Dashboard와 사용자 문의를 통해 다음을 정기 확인한다.
 
 - 국가별 일일 `DailySubmission` 수
-- `DailySubmission` 수와 `KeywordCount.count` 합계의 차이
+- 국가·날짜별 `DailySubmission` 수와 화면 집계 결과의 일치 여부
 - 비정상적으로 빠르게 증가한 키워드
 - 같은 표시 키워드가 여러 정규화 값으로 분산되는 현상
 - 순위 쿼리 오류와 200건 한도 도달 여부
@@ -107,11 +107,11 @@
 1. CloudKit 시스템 상태를 확인한다.
 2. Production 컨테이너와 Security Roles를 확인한다.
 3. iCloud 로그인, 앱 버전, 국가, 날짜, 오류 메시지를 수집한다.
-4. `DailySubmission` 생성과 `KeywordCount` 증가 중 어느 단계에서 실패했는지 확인한다.
+4. `DailySubmission` 생성과 제출 후 랭킹 조회 중 어느 단계에서 실패했는지 확인한다.
 
 ### 순위가 비거나 오래됨
 
-1. `KeywordCount`의 국가·날짜 값을 확인한다.
+1. `DailySubmission`의 국가·날짜 값을 확인한다.
 2. Queryable 인덱스와 Production 스키마 배포 여부를 확인한다.
 3. 200건 한도와 cursor 미처리 영향을 확인한다.
 4. 앱 재실행 및 pull-to-refresh 결과를 비교한다.
@@ -128,7 +128,7 @@
 
 | 우선순위 | 위험 | 권장 대응 |
 | --- | --- | --- |
-| 높음 | 제출 저장과 집계 증가의 부분 실패 | 신뢰 가능한 서버 또는 원자적 처리 가능한 구조로 이전 |
+| 높음 | 클라이언트 원본 제출 위변조 가능성 | 신뢰 가능한 서버 또는 App Attest 기반 검증으로 이전 |
 | 높음 | 클라이언트 직접 쓰기로 인한 조작 가능성 | 서버 검증, App Attest, rate limit 검토 |
 | 높음 | 신고·차단 부재 | 인앱 신고 및 운영자 검토 흐름 구현 |
 | 중간 | 200건 이후 순위 누락 | CloudKit cursor 페이지네이션 구현 |
@@ -142,5 +142,5 @@
 - [ ] 실제 사용자 환경에서 CloudKit Production 쓰기와 읽기 확인
 - [ ] ATT 선택별 광고 동작 확인
 - [ ] 지원 채널 문의 수신 확인
-- [ ] 첫 24시간 제출 수와 집계 합계 비교
+- [ ] 첫 24시간 제출 수와 화면 집계 결과 비교
 - [ ] 다음 릴리스에 반영할 심사 및 사용자 피드백 기록

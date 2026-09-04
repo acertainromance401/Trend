@@ -93,7 +93,7 @@
   ],
   [
     #block(clip: true, radius: 9pt, stroke: 1pt + accent-soft)[
-      #image("app-store-screenshots-6.5/screenshot-1-6.5inch.png", width: 100%)
+      #image("app-store-screenshots-6.5/WAVY-AppStore-01-One-Word.png", width: 100%)
     ]
   ],
 )
@@ -272,7 +272,7 @@
   ],
   [
     == 동시 집계 처리
-    같은 키워드가 동시에 제출되면 최신 `KeywordCount`를 읽고 증가시킨다. `serverRecordChanged` 충돌은 최대 5회 재시도한다.
+    같은 국가·날짜의 `DailySubmission`을 모두 읽고 정규화 키워드별로 수를 세어 집계한다. 공유 레코드를 수정하지 않아 다른 사용자의 쓰기 권한과 충돌하지 않는다.
 
     == 정규화 파이프라인
     #card[
@@ -380,7 +380,7 @@
   ],
   [
     == 확인된 한계
-    - 제출 기록 저장과 집계 증가는 원자적이지 않다.
+    - 클라이언트가 원본 제출을 집계하므로 대규모 사용자를 위한 서버 집계가 없다.
     - 클라이언트 직접 쓰기는 변조 방지의 강한 경계가 아니다.
     - 신고·차단 및 운영자 검토 도구가 아직 없다.
     - 국가·날짜당 200건 이후 페이지네이션이 없다.
@@ -392,7 +392,7 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   gutter: 6pt,
-  card[#eyebrow("01 · TRUST")#v(4pt)*서버 검증*#linebreak()원자적 제출 · App Attest · rate limit],
+  card[#eyebrow("01 · TRUST")#v(4pt)*서버 검증*#linebreak()서버 집계 · App Attest · rate limit],
   card[#eyebrow("02 · SAFETY")#v(4pt)*콘텐츠 운영*#linebreak()인앱 신고 · 임시 숨김 · 검토 도구],
   card[#eyebrow("03 · SCALE")#v(4pt)*확장성*#linebreak()페이지네이션 · 테스트 · 관측 지표],
 )

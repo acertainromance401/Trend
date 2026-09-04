@@ -4,7 +4,7 @@ import Combine
 
 /// CloudKit Public Database를 소스로 쓰는 키워드 스토어.
 /// - 하루 1회 제출 여부: 로컬 캐시로 즉시 렌더링한 뒤, CloudKit의 DailySubmission 존재 여부로 재검증한다.
-/// - 랭킹: 오늘/어제 KeywordCount를 조회해 순위와 순위 변동을 클라이언트에서 계산한다.
+/// - 랭킹: 오늘/어제의 국가별 DailySubmission을 집계해 순위와 순위 변동을 계산한다.
 /// - 국가: 별도 설정 화면 없이 기기의 현재 지역(Locale)을 그대로 사용한다.
 @MainActor
 final class KeywordStore: ObservableObject {
@@ -14,14 +14,26 @@ final class KeywordStore: ObservableObject {
     @Published private(set) var todaysKeywordNormalized: String?
     @Published var submissionError: String?
     @Published private(set) var isLoading = false
+    @Published private(set) var hasLoadedRanking = false
+    @Published private(set) var rankingLoadFailed = false
     @Published private(set) var iCloudUnavailable = false
 
     let countryCode: String = Locale.current.region?.identifier ?? "KR"
+    private var rankingRequestID: UUID?
 
     /// App Store 스크린샷 촬영용 더미 데이터 모드.
     /// Xcode 스킴의 "Arguments Passed On Launch"에 `-uiScreenshotMode`를 추가하면 활성화되며,
     /// CloudKit 통신 없이 고정된 랭킹 데이터를 즉시 보여준다.
-    static let isScreenshotMode: Bool = ProcessInfo.processInfo.arguments.contains("-uiScreenshotMode")
+    static let isRankingScreenshotMode = ProcessInfo.processInfo.arguments.contains("-uiScreenshotMode")
+    static let isInputScreenshotMode = ProcessInfo.processInfo.arguments.contains("-uiInputScreenshotMode")
+    static let isScreenshotMode = isRankingScreenshotMode || isInputScreenshotMode
+    static let screenshotLocale: String = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-uiScreenshotLocale"), arguments.indices.contains(index + 1) else {
+            return "ko"
+        }
+        return arguments[index + 1]
+    }()
 
     private let cloudKit = CloudKitService()
     private let defaults = UserDefaults.standard
@@ -46,12 +58,12 @@ final class KeywordStore: ObservableObject {
     ]
 
     init() {
-        if Self.isScreenshotMode {
+        if Self.isRankingScreenshotMode {
             loadScreenshotDummyData()
             return
         }
+        if Self.isInputScreenshotMode { return }
         loadLocalCache()
-        Task { await refreshFromCloud() }
     }
 
     var hasSubmittedToday: Bool {
@@ -74,43 +86,69 @@ final class KeywordStore: ObservableObject {
         isLoading = true
         defer { isLoading = false }
 
+        let canCheckSubmission: Bool
         do {
             let status = try await cloudKit.accountStatus()
             iCloudUnavailable = (status != .available)
-            print("🔵 [CloudKit] accountStatus = \(status.rawValue) (2=available)")
-            guard status == .available else { return }
+            print("🔵 [CloudKit] accountStatus = \(status.rawValue) (1=available)")
+            canCheckSubmission = (status == .available)
         } catch {
             print("🔴 [CloudKit] accountStatus 조회 실패: \(error)")
             iCloudUnavailable = true
-            return
+            canCheckSubmission = false
         }
 
-        let dateKey = Self.dateKey(for: Date())
-        do {
-            let userID = try await resolveUserID()
-            let submittedOnServer = try await cloudKit.hasSubmission(userID: userID, dateKey: dateKey)
-            if submittedOnServer != hasSubmittedToday {
-                if submittedOnServer {
-                    lastSubmissionDate = Date()
-                } else {
-                    // 로컬 캐시는 "제출함"이지만 서버에 없는 경우(재설치 등) → 다시 입력 가능하게 되돌린다.
-                    lastSubmissionDate = nil
-                    todaysKeywordNormalized = nil
-                    todaysKeywordDisplay = nil
+        if canCheckSubmission {
+            let dateKey = Self.dateKey(for: Date())
+            do {
+                let userID = try await resolveUserID()
+                let serverSubmission = try await cloudKit.submission(userID: userID, dateKey: dateKey)
+                let submittedOnServer = serverSubmission != nil
+                if submittedOnServer != hasSubmittedToday {
+                    if let serverSubmission {
+                        lastSubmissionDate = Date()
+                        todaysKeywordDisplay = serverSubmission.display
+                        todaysKeywordNormalized = serverSubmission.normalizedKeyword
+                    } else {
+                        // 로컬 캐시는 "제출함"이지만 서버에 없는 경우(재설치 등) → 다시 입력 가능하게 되돌린다.
+                        lastSubmissionDate = nil
+                        todaysKeywordNormalized = nil
+                        todaysKeywordDisplay = nil
+                    }
+                    saveLocalCache()
+                } else if let serverSubmission,
+                          todaysKeywordDisplay == nil || todaysKeywordNormalized == nil {
+                    todaysKeywordDisplay = serverSubmission.display
+                    todaysKeywordNormalized = serverSubmission.normalizedKeyword
+                    saveLocalCache()
                 }
-                saveLocalCache()
+            } catch {
+                // 네트워크 오류 시 로컬 캐시를 그대로 신뢰한다 (오프라인 우선 UX).
             }
-        } catch {
-            // 네트워크 오류 시 로컬 캐시를 그대로 신뢰한다 (오프라인 우선 UX).
         }
 
-        await loadRanking()
+        if hasSubmittedToday {
+            await loadRanking()
+        }
     }
 
     private func loadRanking() async {
+        let requestID = UUID()
+        rankingRequestID = requestID
+        let timeoutTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 15_000_000_000)
+            guard !Task.isCancelled,
+                  let self,
+                  self.rankingRequestID == requestID
+            else { return }
+            self.rankingLoadFailed = true
+            self.hasLoadedRanking = true
+        }
+
         let today = Self.dateKey(for: Date())
         let yesterday = Self.dateKey(for: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
 
+        rankingLoadFailed = false
         do {
             async let todayCounts = cloudKit.fetchKeywordCounts(countryCode: countryCode, dateKey: today)
             async let yesterdayCounts = cloudKit.fetchKeywordCounts(countryCode: countryCode, dateKey: yesterday)
@@ -131,7 +169,13 @@ final class KeywordStore: ObservableObject {
                 )
             }
         } catch {
-            // 조회 실패 시 이전에 불러온 랭킹을 그대로 유지한다.
+            print("🔴 [CloudKit] 랭킹 조회 실패: \(error)")
+            rankingLoadFailed = true
+        }
+        hasLoadedRanking = true
+        timeoutTask.cancel()
+        if rankingRequestID == requestID {
+            rankingRequestID = nil
         }
     }
 
@@ -180,18 +224,18 @@ final class KeywordStore: ObservableObject {
         do {
             let userID = try await resolveUserID()
             // 재검증: 다른 기기/재설치 등으로 로컬 캐시가 놓친 기존 제출이 있는지 서버에 다시 확인한다.
-            if try await cloudKit.hasSubmission(userID: userID, dateKey: dateKey) {
+            if let existingSubmission = try await cloudKit.submission(userID: userID, dateKey: dateKey) {
                 lastSubmissionDate = Date()
+                todaysKeywordDisplay = existingSubmission.display
+                todaysKeywordNormalized = existingSubmission.normalizedKeyword
                 saveLocalCache()
+                Task { await loadRanking() }
                 return .alreadySubmittedToday
             }
 
             try await cloudKit.createDailySubmission(
                 userID: userID, dateKey: dateKey, countryCode: countryCode,
                 display: display, normalized: normalized
-            )
-            try await cloudKit.incrementKeywordCount(
-                countryCode: countryCode, dateKey: dateKey, display: display, normalized: normalized
             )
             print("🔵 [CloudKit] submit 성공: display=\(display) normalized=\(normalized) country=\(countryCode) dateKey=\(dateKey)")
 
@@ -200,7 +244,7 @@ final class KeywordStore: ObservableObject {
             todaysKeywordDisplay = display
             saveLocalCache()
 
-            await loadRanking()
+            Task { await loadRanking() }
             return .success
         } catch {
             print("🔴 [CloudKit] submit 실패: \(error)")
@@ -266,18 +310,52 @@ final class KeywordStore: ObservableObject {
 
     /// (표시 텍스트, 누적 카운트, 어제 순위) — 카운트는 내림차순으로 정렬돼 있어야 의도한 순위가 나온다.
     private func loadScreenshotDummyData() {
-        let dummy: [(display: String, count: Int, previousRank: Int?)] = [
-            ("아이유 신곡", 2453, 1),
-            ("폭염 특보", 2108, 4),
-            ("환율 전망", 1876, 2),
-            ("전기차 보조금", 1532, nil),
-            ("다이어트 챌린지", 1290, 3),
-            ("월드컵 예선", 1104, 7),
-            ("재택근무", 980, 6),
-            ("비트코인", 845, nil),
-            ("여름 휴가지", 712, 9),
-            ("가을 신상", 603, 8),
-        ]
+        let dummy: [(display: String, count: Int, previousRank: Int?)]
+        let selectedKeyword: String
+        switch Self.screenshotLocale {
+        case "en":
+            dummy = [
+                ("AI Agents", 8924, 2),
+                ("Climate Summit", 7810, 1),
+                ("World Cup", 6952, 5),
+                ("Electric Vehicles", 5831, 3),
+                ("Remote Work", 4976, 7),
+                ("Bitcoin", 4215, 4),
+                ("Space Exploration", 3840, nil),
+                ("Streaming Releases", 3267, 6),
+                ("Travel Deals", 2781, 10),
+                ("Fitness Challenge", 2349, 8),
+            ]
+            selectedKeyword = "AI Agents"
+        case "ja":
+            dummy = [
+                ("大谷翔平", 7248, 2),
+                ("台風情報", 6812, 1),
+                ("新米価格", 5937, 5),
+                ("秋アニメ", 5264, 3),
+                ("生成AI", 4781, 7),
+                ("プロ野球", 4119, 4),
+                ("紅葉スポット", 3652, nil),
+                ("ふるさと納税", 3186, 6),
+                ("円相場", 2740, 10),
+                ("防災グッズ", 2295, 8),
+            ]
+            selectedKeyword = "生成AI"
+        default:
+            dummy = [
+                ("아이유 신곡", 2453, 1),
+                ("폭염 특보", 2108, 4),
+                ("환율 전망", 1876, 2),
+                ("전기차 보조금", 1532, nil),
+                ("다이어트 챌린지", 1290, 3),
+                ("월드컵 예선", 1104, 7),
+                ("재택근무", 980, 6),
+                ("비트코인", 845, nil),
+                ("여름 휴가지", 712, 9),
+                ("가을 신상", 603, 8),
+            ]
+            selectedKeyword = "다이어트 챌린지"
+        }
         keywords = dummy.map { item in
             Keyword(
                 display: item.display,
@@ -286,8 +364,9 @@ final class KeywordStore: ObservableObject {
                 previousRank: item.previousRank
             )
         }
-        todaysKeywordDisplay = "다이어트 챌린지"
-        todaysKeywordNormalized = KeywordNormalizer.normalize("다이어트 챌린지")
+        todaysKeywordDisplay = selectedKeyword
+        todaysKeywordNormalized = KeywordNormalizer.normalize(selectedKeyword)
         lastSubmissionDate = Date()
+        hasLoadedRanking = true
     }
 }

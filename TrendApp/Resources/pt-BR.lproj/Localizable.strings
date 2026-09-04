@@ -18,3 +18,9 @@
 /* RankingView 누적 제출 횟수 (포맷 문자열) */
 "count_submitted_format" = "Enviado %d vezes";
 "count_short_format" = "%d";
+
+/* RankingView estados do ranking */
+"랭킹을 불러오지 못했어요." = "Não foi possível carregar a tendência de hoje.";
+"아래로 당겨 다시 시도해주세요." = "Puxe para baixo para tentar novamente.";
+"아직 오늘의 파도가 없어요." = "Ainda não há tendências hoje.";
+"첫 번째 키워드를 남겨보세요." = "Compartilhe a primeira palavra-chave.";

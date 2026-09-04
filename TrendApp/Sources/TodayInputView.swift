@@ -2,10 +2,18 @@ import SwiftUI
 
 struct TodayInputView: View {
     @EnvironmentObject private var store: KeywordStore
-    @State private var input: String = ""
+    @State private var input = KeywordStore.isInputScreenshotMode ? Self.screenshotKeyword : ""
     @State private var errorMessage: String?
     @State private var isSubmitting = false
     @FocusState private var isFocused: Bool
+
+    private static var screenshotKeyword: String {
+        switch KeywordStore.screenshotLocale {
+        case "en": "AI Agents"
+        case "ja": "生成AI"
+        default: "AI 에이전트"
+        }
+    }
 
     var body: some View {
         VStack(spacing: 32) {

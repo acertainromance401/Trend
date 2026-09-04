@@ -43,10 +43,10 @@ grep -n "PBXResourcesBuildPhase\|PBXVariantGroup" Trend.xcodeproj/project.pbxpro
 | 항목 | 현재 값 또는 위치 |
 | --- | --- |
 | Bundle ID | `com.trend.app.Trend` |
-| Development Team | `VQZUAA6R4Z` |
+| Development Team | `6S5ZH3ZJ93` |
 | CloudKit container | `iCloud.com.trend.app.Trend` |
 | 앱 버전 | `1.0.0` |
-| 빌드 번호 | `6` |
+| 빌드 번호 | `11` |
 | AdMob App ID | `TrendApp/project.yml`의 `GADApplicationIdentifier` |
 | AdMob Unit ID | `TrendApp/Sources/BannerAdView.swift` |
 
@@ -64,7 +64,29 @@ xcodebuild \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
-실제 CloudKit 제출 검증은 iCloud에 로그인된 실기기 또는 적절히 설정된 개발 환경이 필요하다.
+실제 CloudKit 제출 검증은 iCloud에 로그인된 실기기 또는 적절히 설정된 개발 환경이 필요하다. 실기기 Debug 빌드는 Development CloudKit 환경을 사용하므로, App Store와 같은 Production 환경은 TestFlight 또는 배포 빌드로 별도 확인한다.
+
+### App Store Connect 업로드
+
+App Store Connect에 올릴 때는 Release 아카이브를 만들고 저장소의 `ExportOptions.app-store-connect.plist`를 사용해 업로드한다. 이 옵션 파일에는 인증 정보가 없으며, Xcode에 로그인된 배포 계정과 유효한 배포 서명이 필요하다.
+
+```bash
+cd TrendApp
+xcodebuild \
+  -project Trend.xcodeproj \
+  -scheme Trend \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -archivePath /tmp/Trend.xcarchive \
+  -allowProvisioningUpdates \
+  archive
+
+xcodebuild -exportArchive \
+  -archivePath /tmp/Trend.xcarchive \
+  -exportOptionsPlist ExportOptions.app-store-connect.plist \
+  -exportPath /tmp/Trend-upload \
+  -allowProvisioningUpdates
+```
 
 ## 5. 스크린샷 모드
 
@@ -75,6 +97,8 @@ xcodebuild \
 3. 앱을 실행한다.
 
 이 모드에서는 제출 완료 상태로 시작하고 `RankingView`의 배너 광고를 숨긴다. 저장소의 기존 6.5인치 스크린샷은 `docs/app-store-screenshots-6.5/`에 있다.
+
+입력 화면을 촬영할 때는 `-uiInputScreenshotMode`를 사용한다. 이 모드는 CloudKit, ATT, 광고 초기화를 건너뛰고 예시 키워드가 입력된 실제 `TodayInputView`를 표시한다. 두 인자는 Debug 촬영 전용이며 배포 스킴에는 추가하지 않는다.
 
 ## 6. 현지화
 
@@ -89,7 +113,7 @@ Text(verbatim: String(
 ))
 ```
 
-새 UI 문자열을 추가할 때는 `TrendApp/Resources` 아래 10개 `.lproj/Localizable.strings`에 같은 키를 추가하고, 포맷 지정자의 개수와 타입이 모든 언어에서 같은지 확인한다.
+새 UI 문자열을 추가할 때는 `TrendApp/Resources` 아래 10개 `.lproj/Localizable.strings`에 같은 키를 추가하고, 포맷 지정자의 개수와 타입이 모든 언어에서 같은지 확인한다. ATT 등 시스템 권한 팝업의 설명은 `Localizable.strings`가 아니라 각 언어의 `InfoPlist.strings`에 같은 Info.plist 키로 추가해야 한다.
 
 ## 7. 코드 변경 원칙
 
@@ -108,9 +132,11 @@ Text(verbatim: String(
 - [ ] generic iOS 빌드 성공
 - [ ] iCloud 미로그인 상태에서 오류 메시지 확인
 - [ ] 첫 제출과 중복 제출 차단 확인
-- [ ] 같은 키워드 집계 증가 확인
+- [ ] 서로 다른 iCloud 계정에서 같은 키워드를 제출한 뒤 `DailySubmission` 기반 집계 수 확인
 - [ ] 내 순위 및 상승·하락·신규 표시 확인
 - [ ] pull-to-refresh 확인
+- [ ] 랭킹 요청 오류 또는 15초 지연 시 재시도 상태 확인
+- [ ] TestFlight 또는 배포 빌드에서 Production CloudKit의 제출과 국가별 랭킹 확인
 - [ ] 10개 언어에서 주요 화면 잘림과 포맷 확인
 - [ ] 광고 로드 및 ATT 권한 흐름 확인
 - [ ] 스크린샷 모드에서 CloudKit과 광고가 비활성화되는지 확인

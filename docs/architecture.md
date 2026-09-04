@@ -64,10 +64,10 @@ sequenceDiagram
     CK->>DB: DailySubmission 조회
     Store->>CK: createDailySubmission(...)
     CK->>DB: 제출 레코드 저장
-    Store->>CK: incrementKeywordCount(...)
-    CK->>DB: 집계 레코드 저장
     Store->>Store: 로컬 캐시 갱신
-    Store->>CK: 오늘/어제 집계 조회
+    Store->>CK: 오늘/어제 제출 조회
+    CK->>DB: DailySubmission 조회
+    CK-->>Store: 키워드별 집계 결과
     Store-->>View: success
 ```
 
@@ -75,13 +75,7 @@ sequenceDiagram
 
 ## 5. 집계와 순위
 
-집계 레코드 ID는 다음 입력을 사용한다.
-
-```text
-kw_{countryCode}_{yyyy-MM-dd}_{SHA256(normalizedKeyword)의 앞 24자리}
-```
-
-`KeywordCount` 증가는 최신 레코드를 읽고 `count + 1`을 저장한다. CloudKit의 `serverRecordChanged` 충돌이 발생하면 최대 5회까지 다시 읽고 저장한다.
+랭킹은 국가와 날짜가 같은 `DailySubmission`을 조회한 뒤 `normalizedKeyword`별로 수를 세어 만든다. 각 사용자는 자기 `DailySubmission` 하나만 생성하므로 공유 집계 레코드의 수정 권한이나 `serverRecordChanged` 재시도가 필요 없다.
 
 순위 계산 규칙은 다음과 같다.
 
@@ -90,7 +84,7 @@ kw_{countryCode}_{yyyy-MM-dd}_{SHA256(normalizedKeyword)의 앞 24자리}
 3. 어제 목록도 같은 방식으로 정렬해 이전 순위를 만든다.
 4. 오늘 순위와 이전 순위의 차이로 상승, 하락, 유지, 신규를 결정한다.
 
-CloudKit 쿼리는 오늘과 어제 각각 최대 200건을 가져오며 반환 커서를 이어서 조회하지 않는다.
+CloudKit 쿼리는 오늘과 어제 각각 최대 200개의 원본 제출을 가져오며 반환 커서를 이어서 조회하지 않는다.
 
 ## 6. 정규화
 
@@ -115,11 +109,11 @@ CloudKit 쿼리는 오늘과 어제 각각 최대 200건을 가져오며 반환 
 
 - iCloud 미로그인: 입력 화면에 로그인 필요 오류 표시
 - 계정 상태 조회 실패: 네트워크 상태 오류 표시
-- 제출 또는 집계 저장 실패: 일반 네트워크 오류 표시
-- 순위 조회 실패: 기존 순위를 유지
+- 제출 저장 실패: 일반 네트워크 오류 표시
+- 순위 조회 실패 또는 15초 지연: 기존 순위를 유지하거나 재시도 상태 표시
 - 서버 제출 여부 확인 실패: 로컬 제출 캐시를 유지
 
-현재 `DailySubmission` 저장과 `KeywordCount` 증가는 하나의 원자적 작업이 아니다. 첫 저장 후 두 번째 저장이 실패하면 제출권은 소비됐지만 집계가 증가하지 않는 부분 실패가 생길 수 있다.
+제출은 `DailySubmission` 한 번의 저장으로 끝나므로, 원본 제출과 집계 레코드 사이의 부분 실패는 없다.
 
 ## 9. 보안 경계
 

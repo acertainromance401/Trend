@@ -39,35 +39,50 @@
 ## 4. App Review 정보 (App Review Information → Notes)
 
 ```text
-This app lets users submit one keyword per day and view a real-time ranking of
-today's most-submitted keywords, backed by CloudKit (Public Database).
+This submission uses version 1.0.0, build 11. It addresses the reported issues
+with permission localization and ranking loading feedback.
 
-- Submitting a keyword requires the test device to be signed into iCloud
-  (Settings > [Your Name]). If iCloud is not signed in, the app shows a clear
-  in-app message ("iCloud sign-in required") instead of crashing. The ranking
-  is unlocked after a successful daily submission, so a first-time user who is
-  not signed into iCloud cannot proceed to the ranking screen.
-- User-generated content: the submitted keyword is free-text input. A basic
-  blocklist + phone-number pattern filter is applied client-side before
-  submission. There is currently no in-app reporting/blocking flow for
-  already-submitted content.
+- The core interaction intentionally requires one successful daily keyword
+  submission before TODAY'S WAVE is shown. On an iCloud-signed-in device, enter
+  any keyword and tap Submit; the app then immediately opens the ranking for the
+  review device's current country.
+- The ranking reads DailySubmission records from the CloudKit Public Database using
+  the current country and calendar date. Pull down on the ranking to refresh the
+  current and previous day's live counts.
+- After a successful submission, the app transitions to TODAY'S WAVE without
+  waiting for the ranking request. A query error or a request taking longer than
+  15 seconds shows a visible retry state instead of leaving the app loading.
+- The optional App Tracking Transparency prompt is requested before Google Mobile
+  Ads starts. Its usage description is localized through InfoPlist.strings for
+  every language supported by the app, including English.
+- Submitted keywords are anonymous aggregate entries: the app has no profiles,
+  messaging, comments, or way to identify or contact another user. A blocklist
+  and phone-number pattern filter are applied before submission.
 - No account creation or third-party login is required; identity is derived
   from the device's iCloud account solely to enforce "one submission per day
   per user."
-- Contains banner ads via Google AdMob (GoogleMobileAds SDK) and an
-  App Tracking Transparency (ATT) prompt on first launch for personalized ads.
+- Contains banner ads via Google AdMob (GoogleMobileAds SDK). On a fresh install,
+  when tracking permission has not previously been determined, the App Tracking
+  Transparency (ATT) prompt appears after the app becomes active. The ad SDK does
+  not start and no ad request is made until the ATT response is received.
 ```
 
 ## 5. 앱 개인정보 보호 (App Privacy / Nutrition Label) 체크리스트
 
 App Store Connect → App Privacy 설문에서 아래와 같이 답변합니다 (`PrivacyInfo.xcprivacy` 선언과 일치):
 
-| 데이터 유형 | 수집 여부 | 용도 | 사용자 추적 연결 |
+| 데이터 유형 | 수집 여부 | 용도 | 사용자 연결 / 추적 |
 | --- | --- | --- | --- |
-| 기기 ID (Device ID / Advertising ID) | 수집함 | 타사 광고(Third-Party Advertising), 광고 또는 마케팅(Advertising or Marketing) | 예 (Used for Tracking) — AdMob |
-| 사용자 ID (User ID, iCloud 기반 익명 식별자) | 수집함 | 앱 기능(App Functionality) — 일일 제출 제한 목적 | 아니요 |
-| 기타 사용자 콘텐츠 (제출한 키워드 텍스트) | 수집함 | 앱 기능(App Functionality) | 아니요 |
-| 위치, 연락처, 결제 정보 등 | 수집 안 함 | - | - |
+| 기기 ID (Device ID / Advertising ID) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 예 / 추적: 예 — AdMob |
+| 대략적인 위치 (Coarse Location, IP 기반) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 예 / 추적: 아니요 — AdMob |
+| 광고 데이터 (Advertising Data) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 예 / 추적: 아니요 — AdMob |
+| 제품 상호작용 (Product Interaction) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 예 / 추적: 아니요 — AdMob |
+| 충돌 데이터 (Crash Data) | 수집함 | 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
+| 성능 데이터 (Performance Data) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
+| 기타 진단 데이터 (Other Diagnostic Data) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
+| 사용자 ID (User ID, iCloud 기반 익명 식별자) | 수집함 | 앱 기능 — 일일 제출 제한 목적 | 사용자 연결: 예 / 추적: 아니요 |
+| 기타 사용자 콘텐츠 (제출한 키워드 텍스트) | 수집함 | 앱 기능 | 사용자 연결: 예 / 추적: 아니요 |
+| 정확한 위치, 연락처, 결제 정보 등 | 수집 안 함 | - | - |
 
 - "Data Used to Track You" 섹션: **예** (AdMob 광고 식별자) → ATT 프롬프트 이미 구현됨 (`NSUserTrackingUsageDescription`).
 - "Data Linked to You": 사용자 ID(익명)는 계정에 연결되지만 실명/이메일 등 개인 식별 정보는 아님.
@@ -217,16 +232,24 @@ WAVY-Today's Waveは、その日に人々が最も多く考えているキーワ
 
 ## 8. 스크린샷
 
-- 준비 완료: 저장소의 `docs/app-store-screenshots-6.5/` 폴더에 1284×2778 사이즈 3장 저장됨.
+- App Store 업로드용 6.5인치 PNG 3장:
+  - `WAVY-AppStore-01-One-Word.png`
+  - `WAVY-AppStore-02-Your-Wave.png`
+  - `WAVY-AppStore-03-Todays-Wave.png`
+- 세 파일 모두 1284×2778 RGB PNG이며, 실제 앱 UI가 각 이미지 높이의 100%, 74.5%, 74.8%를 차지한다.
+- 합본 광고 포스터 PDF: `docs/WAVY-App-Store-Posters-6.5.pdf` (3페이지). App Store Connect에는 PDF가 아니라 위 PNG 3장을 순서대로 업로드한다.
 - 6.7"/6.5" 디스플레이 슬롯에 업로드. 6.9"(iPhone 16 Pro Max) 슬롯이 별도로 필수 요구되는 경우, 같은 시뮬레이터로 1320×2868 사이즈를 추가로 준비.
 
 ## 9. 최종 제출 전 체크리스트
 
 - [x] App Store Connect 앱 이름 확정: WAVY-Today's Wave
+- [ ] Guideline 1.2 대응: 랭킹 키워드 신고 기능 및 신고 처리 절차 제공
+- [ ] 앱 내부에서 개인정보처리방침과 지원 연락처에 접근 가능하도록 제공
 - [ ] 위 App Privacy 설문 답변 입력
 - [ ] 연령 등급 설문에서 User-Generated Content = Yes로 답변
+- [x] CloudKit Production에서 `DailySubmission.countryCode`와 `DailySubmission.dateKey`를 Queryable로 확인하고, 제출 후 국가별 순위용 샘플 데이터를 준비
 - [ ] EU DSA Trader 상태 신고 (Business 탭)
-- [ ] Review Notes에 4번 항목 붙여넣기
+- [x] Review Notes에 4번 항목 반영
 - [ ] 스크린샷 업로드 (6.7"/6.5" 필수, 6.9" 요구 시 추가)
-- [ ] 빌드 선택 (버전 1.0.0, 빌드 6)
+- [x] 빌드 선택 (버전 1.0.0, 빌드 11)
 - [ ] 가격: 무료, 배포 국가: 전체

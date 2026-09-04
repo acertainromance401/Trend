@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RankingView: View {
     @EnvironmentObject private var store: KeywordStore
+    @Environment(\.canLoadAds) private var canLoadAds
 
     var body: some View {
         VStack(spacing: 0) {
@@ -23,11 +24,31 @@ struct RankingView: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(WavyColors.secondaryText)
 
-                    VStack(spacing: 0) {
-                        ForEach(store.rankedKeywords) { item in
-                            rankRow(item, isMine: item.normalized == store.todaysKeywordNormalized)
-                            if item.id != store.rankedKeywords.last?.id {
-                                Divider()
+                    if !store.hasLoadedRanking {
+                        ProgressView()
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 32)
+                    } else if store.rankingLoadFailed && store.rankedKeywords.isEmpty {
+                        ContentUnavailableView {
+                            Label("랭킹을 불러오지 못했어요.", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
+                        } description: {
+                            Text("아래로 당겨 다시 시도해주세요.")
+                        }
+                        .padding(.vertical, 24)
+                    } else if store.rankedKeywords.isEmpty {
+                        ContentUnavailableView {
+                            Label("아직 오늘의 파도가 없어요.", systemImage: "waveform.path.ecg")
+                        } description: {
+                            Text("첫 번째 키워드를 남겨보세요.")
+                        }
+                        .padding(.vertical, 24)
+                    } else {
+                        VStack(spacing: 0) {
+                            ForEach(store.rankedKeywords) { item in
+                                rankRow(item, isMine: item.normalized == store.todaysKeywordNormalized)
+                                if item.id != store.rankedKeywords.last?.id {
+                                    Divider()
+                                }
                             }
                         }
                     }
@@ -37,7 +58,7 @@ struct RankingView: View {
             }
             .refreshable { await store.refreshFromCloud() }
 
-            if !KeywordStore.isScreenshotMode {
+            if !KeywordStore.isScreenshotMode && canLoadAds {
                 Divider()
                 BannerAdView()
                     .frame(height: 50)

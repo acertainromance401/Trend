@@ -20,14 +20,18 @@
 		C08DAF5CFDDCBD118F006CB9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */; };
 		D5676FC46107482B31B94B63 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB695DDFF815D707A27719C6 /* BannerAdView.swift */; };
 		F09E0ECF69C6486422B84D53 /* CloudKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFE6D5E7697A138249123C4 /* CloudKitService.swift */; };
+		F40FE9644AA6C04BFAF7F49D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B9D77C348B32AF8DF3171B14 /* InfoPlist.strings */; };
 		F9135B04F1ADD5F94E248F99 /* TrendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D81748DF5628F12013616B2 /* TrendApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		023EBBDAF78307304C9BF1DD /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0D81748DF5628F12013616B2 /* TrendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendApp.swift; sourceTree = "<group>"; };
+		12083CB890C1A40CD70BE6D7 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		1BD53F9D83AF4D7F19980849 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		28AD129A8CF41071127BA803 /* WaveRipple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveRipple.swift; sourceTree = "<group>"; };
 		2EFE6D5E7697A138249123C4 /* CloudKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitService.swift; sourceTree = "<group>"; };
+		319262001D4739126A28FFE4 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		362B26EAE12CEAA1357754F8 /* WavyColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavyColors.swift; sourceTree = "<group>"; };
 		38A964451D441BC475C91343 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4EBCA11F4AD20F4DFF3B9B8B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -35,18 +39,25 @@
 		731DB9611032066107FCE9D1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		782561D06A3B5F5A12BCD1CB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		82D2663BBA0A6E3F12C6A288 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		843C6FAAF9E3EFF28F057B9D /* Trend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Trend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		86EBDD1C51785B98626625F9 /* RankingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingView.swift; sourceTree = "<group>"; };
+		8AD375B3FDBE07EF03F0B7ED /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		904F81EC954CE0B13A1DB31A /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9B660B206B4BE4F0BB43CCCC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9DB79B90242B73BC9879FE33 /* KeywordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordStore.swift; sourceTree = "<group>"; };
 		AC3E76ECAD6373990A418597 /* TodayInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayInputView.swift; sourceTree = "<group>"; };
 		AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B95273F810F156E55538EBB6 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C89E2918AFF66B9DF8AF53CC /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D3661A37A9D381BD7CE81637 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		D5EB7E7FF34EB568FD231D7E /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7656E69EBDF46701F96C86A /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		DD8689E81A57615A769610B9 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E7390A407DF0FA449E6C6864 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		E88857823F280289F097127C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EB695DDFF815D707A27719C6 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
-		FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EDBE721A55986B114B796693 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -92,6 +103,7 @@
 			children = (
 				AC4E2A0A9A3B5EA92925363A /* Assets.xcassets */,
 				FBAE31BD8450091855980389 /* PrivacyInfo.xcprivacy */,
+				B9D77C348B32AF8DF3171B14 /* InfoPlist.strings */,
 				B93A23781ECD937408ECCCE0 /* Localizable.strings */,
 			);
 			path = Resources;
@@ -138,6 +150,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					637257CE3ADA419CA182DFDE = {
+						DevelopmentTeam = 6S5ZH3ZJ93;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -179,6 +192,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C08DAF5CFDDCBD118F006CB9 /* Assets.xcassets in Resources */,
+				F40FE9644AA6C04BFAF7F49D /* InfoPlist.strings in Resources */,
 				83DB54C4FEB51A83A1AB8245 /* Localizable.strings in Resources */,
 				7D4B02BFB7BB3861C5BB35F5 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -222,6 +236,23 @@
 				4EBCA11F4AD20F4DFF3B9B8B /* zh-Hans */,
 			);
 			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		B9D77C348B32AF8DF3171B14 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C89E2918AFF66B9DF8AF53CC /* ar */,
+				1BD53F9D83AF4D7F19980849 /* de */,
+				9B660B206B4BE4F0BB43CCCC /* en */,
+				B95273F810F156E55538EBB6 /* es */,
+				EDBE721A55986B114B796693 /* fr */,
+				319262001D4739126A28FFE4 /* ja */,
+				D7656E69EBDF46701F96C86A /* ko */,
+				D3661A37A9D381BD7CE81637 /* pt-BR */,
+				8AD375B3FDBE07EF03F0B7ED /* ru */,
+				12083CB890C1A40CD70BE6D7 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -298,7 +329,7 @@
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -381,7 +412,7 @@
 				CODE_SIGN_ENTITLEMENTS = Trend.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 6S5ZH3ZJ93;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -429,7 +460,7 @@
 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 12.0.0;
+				minimumVersion = 13.9.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

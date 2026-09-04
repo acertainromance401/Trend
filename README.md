@@ -26,8 +26,8 @@ WAVY는 사용자가 직접 제출한 키워드를 국가별로 집계해 오늘
 | 플랫폼 | iOS 17 이상, iPhone |
 | UI | SwiftUI |
 | 상태 관리 | Combine의 `ObservableObject` |
-| 데이터 | CloudKit Public Database, UserDefaults 로컬 캐시 |
-| 광고 | Google Mobile Ads SDK 12 이상 |
+| 데이터 | CloudKit Public Database의 `DailySubmission`, UserDefaults 로컬 캐시 |
+| 광고 | Google Mobile Ads SDK 13.9.0 이상 |
 | 프로젝트 생성 | XcodeGen |
 | 언어 | Swift 5 |
 
@@ -89,9 +89,9 @@ docs/                        # 제품, 개발, 운영 및 App Store 문서
 ## 현재 제한
 
 - 자동화 테스트 타깃이 아직 없습니다.
-- 랭킹 조회는 국가와 날짜당 최대 200개 집계 레코드로 제한됩니다.
+- 랭킹 조회는 국가와 날짜당 최대 200개의 `DailySubmission`으로 제한되며, CloudKit cursor를 아직 처리하지 않습니다.
 - 신고 및 차단 UI, 운영자용 콘텐츠 검토 도구가 없습니다.
-- 제출 기록 저장 후 집계 증가가 실패하면 해당 사용자는 다시 제출할 수 없지만 집계에는 반영되지 않을 수 있습니다.
+- 클라이언트가 Public Database의 원본 제출을 직접 생성하므로, 변조된 클라이언트에 대한 강한 서버 측 방어는 아직 없습니다.
 - 날짜 경계와 국가 분류는 서버 고정값이 아니라 사용자의 현재 시간대와 기기 지역 설정을 따릅니다.
 
 자세한 위험과 출시 전 확인 사항은 [운영 및 출시](docs/operations-and-release.md)를 참고하세요.
