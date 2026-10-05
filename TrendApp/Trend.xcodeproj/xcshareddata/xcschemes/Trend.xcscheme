@@ -39,6 +39,28 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A4E4C541CF630C8EC41FC39D"
+               BuildableName = "TrendTests.xctest"
+               BlueprintName = "TrendTests"
+               ReferencedContainer = "container:Trend.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "88AD74FCB819F5B889CC3E19"
+               BuildableName = "TrendUITests.xctest"
+               BlueprintName = "TrendUITests"
+               ReferencedContainer = "container:Trend.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

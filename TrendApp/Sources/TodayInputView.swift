@@ -16,30 +16,42 @@ struct TodayInputView: View {
     }
 
     var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
         VStack(spacing: 32) {
             Spacer()
 
             VStack(spacing: 8) {
-                Text("WAVY")
-                    .font(.system(size: 16, weight: .semibold))
-                    .kerning(4)
-                    .foregroundStyle(WavyColors.primary)
+                HStack {
+                    Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+                    Spacer(minLength: 0)
+                    Text(verbatim: "WAVY")
+                        .font(.headline)
+                        .kerning(4)
+                        .foregroundStyle(WavyColors.primary)
+                    Spacer(minLength: 0)
+                    WavyInformationButton()
+                }
+                .padding(.horizontal, 24)
 
                 Text("See what's moving.")
-                    .font(.system(size: 13, weight: .medium))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(WavyColors.secondaryText)
 
                 Text("오늘 가장 관심 있는 것은?")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.title.weight(.bold))
                     .foregroundStyle(WavyColors.text)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 24)
                     .padding(.top, 8)
             }
 
             VStack(spacing: 12) {
                 TextField("키워드를 입력하세요", text: $input)
+                    .accessibilityIdentifier("today.input")
                     .textFieldStyle(.plain)
-                    .font(.system(size: 18))
+                    .font(.body)
                     .foregroundStyle(WavyColors.text)
                     .padding(.vertical, 14)
                     .padding(.horizontal, 16)
@@ -52,13 +64,20 @@ struct TodayInputView: View {
                             .strokeBorder(WavyColors.secondaryText.opacity(0.25), lineWidth: 1)
                     )
                     .focused($isFocused)
-                    .submitLabel(.search)
+                    .submitLabel(.done)
                     .onSubmit(submit)
 
                 if let errorMessage {
                     Text(errorMessage)
-                        .font(.system(size: 13))
+                        .font(.footnote)
                         .foregroundStyle(WavyColors.falling)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if store.iCloudUnavailable {
+                    Label("iCloud 로그인이 필요합니다. 설정 앱에서 iCloud에 로그인해주세요.", systemImage: "icloud.slash")
+                        .font(.footnote)
+                        .foregroundStyle(WavyColors.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Button(action: submit) {
@@ -67,33 +86,43 @@ struct TodayInputView: View {
                             .tint(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(WavyColors.primary)
+                            .background(WavyColors.primaryFill)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     } else {
                         Text("검색")
-                            .font(.system(size: 17, weight: .semibold))
+                            .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(WavyColors.primary)
+                            .background(WavyColors.primaryFill)
                             .foregroundStyle(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                 }
-                .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || isSubmitting)
-                .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)
+                .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSubmitting || KeywordStore.isScreenshotMode)
+                .accessibilityIdentifier("today.submit")
+                .opacity(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.4 : 1)
 
                 Text("하루 한번만 입력 가능하며 수정은 불가능 합니다")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.footnote)
                     .foregroundStyle(WavyColors.secondaryText)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 32)
 
             Spacer()
             Spacer()
         }
+        .padding(.vertical, 16)
+        .frame(maxWidth: 600)
+        .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+            }
+            .scrollDismissesKeyboard(.interactively)
+        }
         .background(WavyColors.background)
     }
 
+    @MainActor
     private func submit() {
         isFocused = false
         guard !isSubmitting else { return }

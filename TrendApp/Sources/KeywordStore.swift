@@ -12,20 +12,42 @@ final class KeywordStore: ObservableObject {
     @Published private(set) var lastSubmissionDate: Date?
     @Published private(set) var todaysKeywordDisplay: String?
     @Published private(set) var todaysKeywordNormalized: String?
+    @Published private(set) var likeCounts: [String: Int] = [:]
+    @Published private(set) var likedKeywords: Set<String> = []
+    @Published private(set) var personalHistory: [PersonalHistoryEntry] = []
+    @Published private(set) var personalLikes: [PersonalLikeEntry] = []
+    @Published private(set) var isLoadingPersonalLikes = false
+    @Published private(set) var personalLikesLoadFailed = false
+    @Published private(set) var hasLoadedPersonalLikes = false
     @Published var submissionError: String?
     @Published private(set) var isLoading = false
     @Published private(set) var hasLoadedRanking = false
+    @Published private(set) var hasLoadedPreviousRanking = false
     @Published private(set) var rankingLoadFailed = false
     @Published private(set) var iCloudUnavailable = false
+    @Published private(set) var pendingLikeKeywords: Set<String> = []
+    @Published private(set) var hasLoadedLikes = false
+    @Published private(set) var likeLoadFailed = false
+    @Published var likeError: String?
+    @Published private(set) var historyLoadFailed = false
+    @Published private(set) var isLoadingHistory = false
 
     let countryCode: String = Locale.current.region?.identifier ?? "KR"
     private var rankingRequestID: UUID?
+    private var personalLikesRequestID: UUID?
+    private var personalLikeChanges: [String: PersonalLikeEntry?] = [:]
+    private var accountGeneration = UUID()
 
     /// App Store 스크린샷 촬영용 더미 데이터 모드.
     /// Xcode 스킴의 "Arguments Passed On Launch"에 `-uiScreenshotMode`를 추가하면 활성화되며,
     /// CloudKit 통신 없이 고정된 랭킹 데이터를 즉시 보여준다.
+    #if DEBUG
     static let isRankingScreenshotMode = ProcessInfo.processInfo.arguments.contains("-uiScreenshotMode")
     static let isInputScreenshotMode = ProcessInfo.processInfo.arguments.contains("-uiInputScreenshotMode")
+    #else
+    static let isRankingScreenshotMode = false
+    static let isInputScreenshotMode = false
+    #endif
     static let isScreenshotMode = isRankingScreenshotMode || isInputScreenshotMode
     static let screenshotLocale: String = {
         let arguments = ProcessInfo.processInfo.arguments
@@ -35,7 +57,7 @@ final class KeywordStore: ObservableObject {
         return arguments[index + 1]
     }()
 
-    private let cloudKit = CloudKitService()
+    private lazy var cloudKit = CloudKitService()
     private let defaults = UserDefaults.standard
     private let lastSubmissionKey = "trend.lastSubmissionDate"
     private let todaysKeywordNormalizedKey = "trend.todaysKeywordNormalized"
@@ -46,8 +68,17 @@ final class KeywordStore: ObservableObject {
     private var cachedUserID: String?
 
     private func resolveUserID() async throws -> String {
-        if let cachedUserID { return cachedUserID }
+        let generation = accountGeneration
         let id = try await cloudKit.userRecordID()
+        guard generation == accountGeneration else { throw CloudKitServiceError.notSignedIn }
+        if cachedUserID != id {
+            likedKeywords = []
+            personalHistory = []
+            personalLikes = []
+            personalLikeChanges = [:]
+            hasLoadedPersonalLikes = false
+            personalLikesLoadFailed = false
+        }
         cachedUserID = id
         return id
     }
@@ -60,6 +91,9 @@ final class KeywordStore: ObservableObject {
     init() {
         if Self.isRankingScreenshotMode {
             loadScreenshotDummyData()
+            likeCounts = defaultLikeCounts()
+            hasLoadedLikes = true
+            seedHistoryData()
             return
         }
         if Self.isInputScreenshotMode { return }
@@ -72,7 +106,11 @@ final class KeywordStore: ObservableObject {
     }
 
     var rankedKeywords: [RankedKeyword] {
-        Self.rank(keywords)
+        Self.rank(keywords, likeCounts: likeCounts)
+    }
+
+    var rankedKeywordsByLikes: [RankedKeyword] {
+        Self.rankByLikes(keywords, likeCounts: likeCounts)
     }
 
     var myRankedKeyword: RankedKeyword? {
@@ -80,16 +118,109 @@ final class KeywordStore: ObservableObject {
         return rankedKeywords.first { $0.normalized == mine }
     }
 
+    func likeCount(for normalized: String) -> Int {
+        likeCounts[normalized] ?? 0
+    }
+
+    func toggleLike(for normalized: String, display: String) {
+        guard hasSubmittedToday, hasLoadedLikes, !isLoading,
+              !pendingLikeKeywords.contains(normalized) else { return }
+        if Self.isScreenshotMode {
+            applyLikeChange(for: normalized, display: display)
+            return
+        }
+        let removing = likedKeywords.contains(normalized)
+        let dateKey = Self.dateKey(for: Date())
+        let generation = accountGeneration
+        let previousUserID = cachedUserID
+        pendingLikeKeywords.insert(normalized)
+        likeError = nil
+        Task {
+            defer { pendingLikeKeywords.remove(normalized) }
+            do {
+                let userID = try await resolveUserID()
+                guard generation == accountGeneration, previousUserID == nil || previousUserID == userID else { return }
+                if removing {
+                    try await cloudKit.deleteKeywordLike(userID: userID, dateKey: dateKey, countryCode: countryCode, normalized: normalized)
+                } else {
+                    try await cloudKit.createKeywordLike(userID: userID, dateKey: dateKey, countryCode: countryCode, display: display, normalized: normalized)
+                }
+                    guard dateKey == Self.dateKey(for: Date()), userID == cachedUserID,
+                        generation == accountGeneration else { return }
+                // 서버 저장이 성공한 뒤에만 UI 수치를 바꾼다.
+                if removing { likedKeywords.insert(normalized) } else { likedKeywords.remove(normalized) }
+                applyLikeChange(for: normalized, display: display)
+            } catch {
+                guard generation == accountGeneration else { return }
+                likeError = NSLocalizedString("좋아요를 저장하지 못했어요. 다시 시도해주세요.", comment: "좋아요 저장 실패")
+            }
+        }
+    }
+
+    private func applyLikeChange(for normalized: String, display: String) {
+        let now = Date()
+        let dateKey = Self.dateKey(for: now)
+        let entryID = PersonalLikeEntry.identity(dateKey: dateKey, countryCode: countryCode, normalized: normalized)
+        if likedKeywords.contains(normalized) {
+            likedKeywords.remove(normalized)
+            likeCounts[normalized] = max((likeCounts[normalized] ?? 0) - 1, 0)
+            personalLikes.removeAll { $0.id == entryID }
+            if isLoadingPersonalLikes { personalLikeChanges.updateValue(nil, forKey: entryID) }
+        } else {
+            likedKeywords.insert(normalized)
+            likeCounts[normalized] = (likeCounts[normalized] ?? 0) + 1
+            if let entry = PersonalLikeEntry(record: KeywordLikeRecord(
+                userID: cachedUserID ?? "preview", normalizedKeyword: normalized, display: display,
+                dateKey: dateKey, countryCode: countryCode, likedAt: now
+            )) {
+                personalLikes.removeAll { $0.id == entry.id }
+                personalLikes.append(entry)
+                if isLoadingPersonalLikes { personalLikeChanges.updateValue(entry, forKey: entry.id) }
+            }
+        }
+
+        if normalized == todaysKeywordNormalized {
+            personalHistory = personalHistory.map {
+                Calendar.current.isDateInToday($0.date) && KeywordNormalizer.normalize($0.keyword) == normalized ? PersonalHistoryEntry(
+                    id: $0.id,
+                    date: $0.date,
+                    keyword: $0.keyword,
+                    rank: $0.rank,
+                    likeCount: likeCounts[normalized] ?? 0
+                ) : $0
+            }
+        }
+
+    }
+
     /// 앱 실행/포그라운드 복귀 시 로컬 캐시와 CloudKit 상태를 맞추고 최신 랭킹을 불러온다.
     func refreshFromCloud() async {
-        guard !Self.isScreenshotMode else { return }
+        guard !Self.isScreenshotMode, !isLoading, pendingLikeKeywords.isEmpty else { return }
         isLoading = true
         defer { isLoading = false }
+        if !hasSubmittedToday {
+            todaysKeywordDisplay = nil
+            todaysKeywordNormalized = nil
+            keywords = []
+            likedKeywords = []
+            likeCounts = [:]
+            hasLoadedRanking = false
+            hasLoadedPreviousRanking = false
+            hasLoadedLikes = false
+        }
 
         let canCheckSubmission: Bool
         do {
             let status = try await cloudKit.accountStatus()
             iCloudUnavailable = (status != .available)
+            if iCloudUnavailable {
+                cachedUserID = nil
+                likedKeywords = []
+                personalHistory = []
+                personalLikes = []
+                personalLikeChanges = [:]
+                hasLoadedPersonalLikes = false
+            }
             print("🔵 [CloudKit] accountStatus = \(status.rawValue) (1=available)")
             canCheckSubmission = (status == .available)
         } catch {
@@ -103,25 +234,16 @@ final class KeywordStore: ObservableObject {
             do {
                 let userID = try await resolveUserID()
                 let serverSubmission = try await cloudKit.submission(userID: userID, dateKey: dateKey)
-                let submittedOnServer = serverSubmission != nil
-                if submittedOnServer != hasSubmittedToday {
-                    if let serverSubmission {
-                        lastSubmissionDate = Date()
-                        todaysKeywordDisplay = serverSubmission.display
-                        todaysKeywordNormalized = serverSubmission.normalizedKeyword
-                    } else {
-                        // 로컬 캐시는 "제출함"이지만 서버에 없는 경우(재설치 등) → 다시 입력 가능하게 되돌린다.
-                        lastSubmissionDate = nil
-                        todaysKeywordNormalized = nil
-                        todaysKeywordDisplay = nil
-                    }
-                    saveLocalCache()
-                } else if let serverSubmission,
-                          todaysKeywordDisplay == nil || todaysKeywordNormalized == nil {
+                if let serverSubmission {
+                    lastSubmissionDate = Date()
                     todaysKeywordDisplay = serverSubmission.display
                     todaysKeywordNormalized = serverSubmission.normalizedKeyword
-                    saveLocalCache()
+                } else {
+                    lastSubmissionDate = nil
+                    todaysKeywordNormalized = nil
+                    todaysKeywordDisplay = nil
                 }
+                saveLocalCache()
             } catch {
                 // 네트워크 오류 시 로컬 캐시를 그대로 신뢰한다 (오프라인 우선 UX).
             }
@@ -144,17 +266,29 @@ final class KeywordStore: ObservableObject {
             self.rankingLoadFailed = true
             self.hasLoadedRanking = true
         }
+        defer {
+            timeoutTask.cancel()
+            if rankingRequestID == requestID { rankingRequestID = nil }
+        }
 
         let today = Self.dateKey(for: Date())
         let yesterday = Self.dateKey(for: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
 
         rankingLoadFailed = false
+        likeLoadFailed = false
         do {
             async let todayCounts = cloudKit.fetchKeywordCounts(countryCode: countryCode, dateKey: today)
             async let yesterdayCounts = cloudKit.fetchKeywordCounts(countryCode: countryCode, dateKey: yesterday)
-            let (todayResult, yesterdayResult) = try await (todayCounts, yesterdayCounts)
+            async let likeCountsToday = cloudKit.fetchKeywordLikeCounts(countryCode: countryCode, dateKey: today)
+            let todayResult = try await todayCounts
+            let yesterdayResult = try? await yesterdayCounts
+            guard rankingRequestID == requestID else { return }
 
-            let yesterdaySorted = yesterdayResult.sorted { $0.count > $1.count }
+            // 조회 실패를 '어제 기록 없음'으로 오해해 오늘 진입 배지를 붙이지 않는다.
+            hasLoadedPreviousRanking = yesterdayResult != nil
+            let yesterdaySorted = (yesterdayResult ?? []).sorted {
+                $0.count == $1.count ? $0.normalizedKeyword < $1.normalizedKeyword : $0.count > $1.count
+            }
             var yesterdayRank: [String: Int] = [:]
             for (index, item) in yesterdaySorted.enumerated() {
                 yesterdayRank[item.normalizedKeyword] = index + 1
@@ -168,15 +302,114 @@ final class KeywordStore: ObservableObject {
                     previousRank: yesterdayRank[item.normalizedKeyword]
                 )
             }
+            hasLoadedRanking = true
+            timeoutTask.cancel()
+            // 좋아요 서버 장애가 정상적인 제출 랭킹까지 가리지 않도록 분리한다.
+            do {
+                let likeResults = try await likeCountsToday
+                let userLikes: [KeywordLikeRecord]
+                if let userID = cachedUserID {
+                    userLikes = try await cloudKit.fetchKeywordLikeHistory(userID: userID, dateKey: today, countryCode: countryCode)
+                } else {
+                    userLikes = []
+                }
+                guard rankingRequestID == requestID else { return }
+                likeCounts = Dictionary(uniqueKeysWithValues: likeResults.map { ($0.normalizedKeyword, $0.count) })
+                likedKeywords = Set(userLikes.map(\.normalizedKeyword))
+                hasLoadedLikes = true
+            } catch {
+                guard rankingRequestID == requestID else { return }
+                likeLoadFailed = true
+            }
         } catch {
+            guard rankingRequestID == requestID else { return }
             print("🔴 [CloudKit] 랭킹 조회 실패: \(error)")
             rankingLoadFailed = true
         }
         hasLoadedRanking = true
-        timeoutTask.cancel()
-        if rankingRequestID == requestID {
-            rankingRequestID = nil
+    }
+
+    func loadHistory() async {
+        guard !Self.isScreenshotMode, !isLoadingHistory else { return }
+        isLoadingHistory = true
+        historyLoadFailed = false
+        defer { isLoadingHistory = false }
+        do {
+            let userID = try await resolveUserID()
+            let records = try await cloudKit.fetchSubmissionHistory(userID: userID)
+            guard userID == cachedUserID else { return }
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.calendar = Calendar(identifier: .gregorian)
+            formatter.timeZone = .current
+            formatter.dateFormat = "yyyy-MM-dd"
+            personalHistory = records.compactMap { record in
+                guard let date = formatter.date(from: record.dateKey) else { return nil }
+                let current = Calendar.current.isDateInToday(date) && record.countryCode == countryCode
+                    ? rankedKeywords.first { $0.normalized == record.normalizedKeyword } : nil
+                return PersonalHistoryEntry(
+                    id: "\(record.dateKey)_\(record.countryCode)", date: date, keyword: record.display,
+                    rank: current?.rank, likeCount: hasLoadedLikes ? current?.likeCount : nil
+                )
+            }
+        } catch {
+            historyLoadFailed = true
         }
+    }
+
+    func loadPersonalLikes() async {
+        guard !Self.isScreenshotMode, !isLoadingPersonalLikes else { return }
+        let requestID = UUID()
+        personalLikesRequestID = requestID
+        isLoadingPersonalLikes = true
+        personalLikesLoadFailed = false
+        personalLikeChanges = [:]
+        var requestedUserID: String?
+        defer {
+            if personalLikesRequestID == requestID {
+                isLoadingPersonalLikes = false
+                personalLikesRequestID = nil
+                personalLikeChanges = [:]
+            }
+        }
+        do {
+            let userID = try await resolveUserID()
+            requestedUserID = userID
+            let records = try await cloudKit.fetchAllKeywordLikes(userID: userID)
+            guard !Task.isCancelled, personalLikesRequestID == requestID, userID == cachedUserID else { return }
+            let entries = records.filter { $0.userID == userID }.compactMap { PersonalLikeEntry(record: $0) }
+            personalLikes = PersonalLikeSnapshot.merging(entries, changes: personalLikeChanges)
+            hasLoadedPersonalLikes = true
+        } catch {
+            guard !Task.isCancelled, personalLikesRequestID == requestID,
+                  requestedUserID == nil || requestedUserID == cachedUserID else { return }
+            personalLikesLoadFailed = true
+        }
+    }
+
+    /// 계정 변경 알림에서 즉시 개인 데이터를 비우고, 늦게 도착한 이전 계정의 좋아요 응답을 무효화한다.
+    func accountDidChange() {
+        guard !Self.isScreenshotMode else { return }
+        accountGeneration = UUID()
+        rankingRequestID = nil
+        cachedUserID = nil
+        personalHistory = []
+        personalLikes = []
+        likedKeywords = []
+        personalLikeChanges = [:]
+        personalLikesRequestID = nil
+        isLoadingPersonalLikes = false
+        hasLoadedPersonalLikes = false
+        personalLikesLoadFailed = false
+        lastSubmissionDate = nil
+        todaysKeywordDisplay = nil
+        todaysKeywordNormalized = nil
+        keywords = []
+        likeCounts = [:]
+        hasLoadedRanking = false
+        hasLoadedPreviousRanking = false
+        hasLoadedLikes = false
+        saveLocalCache()
     }
 
     enum SubmitResult {
@@ -200,6 +433,10 @@ final class KeywordStore: ObservableObject {
         guard !normalized.isEmpty else {
             return .empty
         }
+        guard rawKeyword.trimmingCharacters(in: .whitespacesAndNewlines).count <= 40 else {
+            return .rejected(reason: NSLocalizedString("키워드는 40자 이내로 입력해주세요.", comment: "입력 길이 제한"))
+        }
+        guard !Self.isScreenshotMode else { return .empty }
 
         if let reason = moderationReject(normalized) {
             submissionError = reason
@@ -267,7 +504,7 @@ final class KeywordStore: ObservableObject {
 
     // MARK: - 랭킹 계산
 
-    private static func rank(_ keywords: [Keyword]) -> [RankedKeyword] {
+    static func rank(_ keywords: [Keyword], likeCounts: [String: Int]) -> [RankedKeyword] {
         let sorted = keywords.sorted { a, b in
             if a.count != b.count { return a.count > b.count }
             return a.normalized < b.normalized
@@ -278,14 +515,36 @@ final class KeywordStore: ObservableObject {
                 display: keyword.display,
                 normalized: keyword.normalized,
                 count: keyword.count,
+                likeCount: likeCounts[keyword.normalized] ?? 0,
                 rank: index + 1,
                 previousRank: keyword.previousRank
             )
         }
     }
 
+    private static func rankByLikes(_ keywords: [Keyword], likeCounts: [String: Int]) -> [RankedKeyword] {
+        let sorted = keywords.sorted { a, b in
+            let lhs = likeCounts[a.normalized] ?? 0
+            let rhs = likeCounts[b.normalized] ?? 0
+            if lhs != rhs { return lhs > rhs }
+            return a.normalized < b.normalized
+        }
+        return sorted.enumerated().map { index, keyword in
+            RankedKeyword(
+                id: keyword.normalized,
+                display: keyword.display,
+                normalized: keyword.normalized,
+                count: keyword.count,
+                likeCount: likeCounts[keyword.normalized] ?? 0,
+                rank: index + 1,
+                previousRank: nil
+            )
+        }
+    }
+
     private static func dateKey(for date: Date) -> String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyy-MM-dd"
         formatter.timeZone = .current
@@ -298,6 +557,58 @@ final class KeywordStore: ObservableObject {
         lastSubmissionDate = defaults.object(forKey: lastSubmissionKey) as? Date
         todaysKeywordNormalized = defaults.string(forKey: todaysKeywordNormalizedKey)
         todaysKeywordDisplay = defaults.string(forKey: todaysKeywordDisplayKey)
+    }
+
+    private func defaultLikeCounts() -> [String: Int] {
+        [
+            "ai agents": 41,
+            "climate summit": 24,
+            "world cup": 17,
+            "electric vehicles": 19,
+            "remote work": 12,
+            "bitcoin": 14,
+            "space exploration": 9,
+            "streaming releases": 8,
+            "travel deals": 7,
+            "fitness challenge": 11,
+            "아이유 신곡": 31,
+            "폭염 특보": 22,
+            "환율 전망": 16,
+            "전기차 보조금": 13,
+            "다이어트 챌린지": 27,
+            "월드컵 예선": 11,
+            "재택근무": 15,
+            "비트코인": 10,
+            "여름 휴가지": 7,
+            "가을 신상": 6
+        ]
+    }
+
+    private func seedHistoryData() {
+        let now = Date()
+        let calendar = TrendWindow(period: .month, anchor: now).calendar
+        let names: [String]
+        switch Self.screenshotLocale {
+        case "en": names = ["AI Agents", "Fitness Challenge", "Travel", "Coffee", "Music"]
+        case "ja": names = ["生成AI", "ランニング", "旅行", "コーヒー", "音楽"]
+        default: names = ["AI 에이전트", "러닝", "여행", "커피", "음악"]
+        }
+        personalHistory = [
+            PersonalHistoryEntry(id: "h1", date: calendar.date(byAdding: .day, value: -6, to: now) ?? now, keyword: names[0], rank: nil, likeCount: nil),
+            PersonalHistoryEntry(id: "h2", date: calendar.date(byAdding: .day, value: -4, to: now) ?? now, keyword: names[1], rank: nil, likeCount: nil),
+            PersonalHistoryEntry(id: "h3", date: calendar.date(byAdding: .day, value: -2, to: now) ?? now, keyword: names[2], rank: nil, likeCount: nil),
+            PersonalHistoryEntry(id: "h4", date: now, keyword: todaysKeywordDisplay ?? "AI 에이전트", rank: 5, likeCount: 12),
+            PersonalHistoryEntry(id: "h5", date: calendar.date(byAdding: .month, value: -1, to: now) ?? now, keyword: names[3], rank: nil, likeCount: nil),
+            PersonalHistoryEntry(id: "h6", date: calendar.date(byAdding: .year, value: -1, to: now) ?? now, keyword: names[2], rank: nil, likeCount: nil)
+        ]
+        personalLikes = [-1, -4, -35, -370].enumerated().compactMap { index, offset in
+            let date = calendar.date(byAdding: .day, value: offset, to: now) ?? now
+            return PersonalLikeEntry(record: KeywordLikeRecord(
+                userID: "preview", normalizedKeyword: KeywordNormalizer.normalize(names[index]), display: names[index],
+                dateKey: Self.dateKey(for: date), countryCode: index == 2 ? "JP" : countryCode, likedAt: date
+            ))
+        }
+        hasLoadedPersonalLikes = true
     }
 
     private func saveLocalCache() {
@@ -368,5 +679,6 @@ final class KeywordStore: ObservableObject {
         todaysKeywordNormalized = KeywordNormalizer.normalize(selectedKeyword)
         lastSubmissionDate = Date()
         hasLoadedRanking = true
+        hasLoadedPreviousRanking = true
     }
 }

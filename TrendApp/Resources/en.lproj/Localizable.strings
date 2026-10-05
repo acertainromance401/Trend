@@ -24,3 +24,151 @@
 "아래로 당겨 다시 시도해주세요." = "Pull down to try again.";
 "아직 오늘의 파도가 없어요." = "No waves yet today.";
 "첫 번째 키워드를 남겨보세요." = "Be the first to share a keyword.";
+
+/* 탐색 및 섹션 제목 */
+"See what's moving." = "See what's moving.";
+"랭킹" = "Rankings";
+"히스토리" = "History";
+"입력량" = "Submissions";
+"좋아요" = "Likes";
+"MY HISTORY" = "MY HISTORY";
+"TREND HISTORY" = "TREND HISTORY";
+"YOUR WAVE" = "YOUR WAVE";
+"TODAY'S WAVE" = "TODAY'S WAVE";
+"LIKE WAVE" = "LIKE WAVE";
+"NEW" = "NEW";
+
+/* 기록 및 기간 */
+"아직 제출 기록이 없어요." = "No submissions yet.";
+"이번 주" = "This week";
+"이번 달" = "This month";
+"올해" = "This year";
+
+/* 로딩 및 오류 */
+"다시 시도" = "Try again";
+"불러오는 중" = "Loading…";
+"기록을 불러오지 못했어요." = "Couldn't load history.";
+"현재 지역의 기록이 아직 없어요." = "No history for the current region yet.";
+"좋아요를 저장하지 못했어요. 다시 시도해주세요." = "Couldn't save your like. Please try again.";
+"좋아요를 불러오지 못했어요." = "Couldn't load likes.";
+"일부 데이터를 갱신하지 못했어요. 마지막으로 불러온 내용을 표시합니다." = "Couldn't refresh some data. Showing the last loaded content.";
+
+/* 관심사 제출 및 순위 */
+"키워드는 40자 이내로 입력해주세요." = "Please enter a keyword of 40 characters or fewer.";
+"순위를 확인하려면 오늘의 관심사를 먼저 남겨주세요." = "Share today's interest first to view the rankings.";
+"관심사 남기기" = "Share your interest";
+"오늘의 관심사" = "Today's interest";
+"순위 유지" = "Rank unchanged";
+"신규 진입" = "New entry";
+
+/* 정보 및 키워드 관리 */
+"개인정보 처리방침" = "Privacy Policy";
+"문의 및 신고" = "Contact & Report";
+"광고 개인정보 설정" = "Ad Privacy Settings";
+"광고 개인정보 설정을 불러오지 못했어요. 앱은 계속 사용할 수 있어요." = "Ad privacy settings couldn't be loaded. You can continue using the app.";
+"닫기" = "Close";
+"정보" = "Information";
+"기기 지역 설정을 기준으로 집계합니다." = "Results are grouped by your device's region setting.";
+"선택한 기간의 제출 수로 집계합니다." = "Totals are based on submissions during the selected period.";
+"기록이 아직 없어요." = "No history yet.";
+"오늘의 제출이 집계에 반영되기를 기다리고 있어요." = "Waiting for today's submission to be included in the totals.";
+"숨긴 키워드 복원" = "Restore hidden keywords";
+"키워드 숨기기" = "Hide keyword";
+"키워드 신고" = "Report keyword";
+"이 기기에서만 숨깁니다." = "Hidden only on this device.";
+"문의 내용을 메일로 보내주세요." = "Please send your inquiry by email.";
+"완료" = "Done";
+
+/* 접근성 및 표시 형식 (문자열 인자) */
+"rank_accessibility_format" = "Rank %@";
+"likes_accessibility_format" = "Likes: %@";
+"submissions_accessibility_format" = "Submissions: %@";
+"like_keyword_format" = "Like %@";
+"unlike_keyword_format" = "Unlike %@";
+"rank_up_format" = "Up %@ places";
+"rank_down_format" = "Down %@ places";
+"region_daily_format" = "%@ · %@";
+"character_count_format" = "%@/%@";
+"count_like_format" = "%@ ♥";
+
+/* 하단 탐색 및 기간별 히스토리 */
+"오늘" = "Today";
+"내 기록" = "My log";
+"전체 키워드 히스토리" = "History of all keywords";
+"주" = "Week";
+"월" = "Month";
+"년" = "Year";
+"기간 선택" = "Select period";
+"이전 기간" = "Previous period";
+"다음 기간" = "Next period";
+"전체 제출" = "Total submissions";
+"키워드" = "Keywords";
+"기간별 흐름" = "Trends over time";
+"전체 키워드" = "All keywords";
+"키워드 검색" = "Search keywords";
+"검색 지우기" = "Clear search";
+"검색 결과가 없어요." = "No search results.";
+"다른 기간을 선택해보세요." = "Try selecting a different period.";
+"키워드를 누르면 변화 흐름을 볼 수 있어요." = "Tap a keyword to see how it changes over time.";
+"날짜별 기록" = "History by date";
+"내가 남긴 관심사를 시간순으로 확인하세요." = "View the interests you've shared in chronological order.";
+"주간은 월요일부터 일요일까지입니다." = "Weeks run from Monday to Sunday.";
+"오늘의 기록은 관심사를 남긴 뒤 확인할 수 있어요." = "Today's log is available after you share your interest.";
+"미리보기 데이터" = "Preview data";
+
+/* 집계 기준 및 그래프 설명 */
+"오늘 입력" = "Today's submissions";
+"오늘 총 입력" = "Today's total submissions";
+"오늘 키워드" = "Today's keywords";
+"랭킹 집계 기준" = "How rankings are calculated";
+"같은 키워드는 오늘 입력 횟수를 합쳐 한 줄로 표시합니다. 과거 입력은 히스토리에만 포함됩니다." = "Today's submissions of the same keyword are combined into one row. Past submissions appear only in History.";
+"순위 변화는 어제와 비교합니다. 어제 순위가 없으면 오늘 진입으로 표시됩니다." = "Rank changes are compared with yesterday. Keywords with no rank yesterday are marked as “Entered today”.";
+"오늘 진입" = "Entered today";
+"어제 대비" = "vs. yesterday";
+"전체 키워드 입력 추이" = "All keyword submissions over time";
+"이 지역에서 모든 키워드가 입력된 횟수입니다. 순위나 좋아요 수가 아닙니다." = "Shows the number of times all keywords were submitted in this region, not ranks or likes.";
+"막대 하나는 하루 동안의 입력 횟수입니다." = "Each bar shows the number of submissions for one day.";
+"막대 하나는 한 달 동안의 입력 횟수입니다." = "Each bar shows the number of submissions for one month.";
+"이 키워드가 입력된 횟수만 보여줍니다. 순위 변화 그래프가 아닙니다." = "Shows only how many times this keyword was submitted, not changes in rank.";
+"키워드 입력 추이" = "Keyword submissions over time";
+"입력 횟수" = "Submission count";
+"날짜" = "Date";
+"막대를 누르면 정확한 횟수를 볼 수 있어요." = "Tap a bar to see the exact count.";
+"전체 입력" = "Total submissions";
+"키워드 종류" = "Distinct keywords";
+"목록 끝" = "End of list";
+"과거 입력 수는 오늘 순위에 포함되지 않습니다." = "Past submissions do not count toward today's ranking.";
+"입력 추이 및 날짜별 횟수" = "Submission trends and counts by date";
+"today_input_count_format" = "Today's submissions: %@";
+"input_count_format" = "Submissions: %@";
+"history_data_through_format" = "Records through %@";
+
+/* 내 기록 기간별 탐색 */
+"선택한 기간에 내가 남긴 관심사만 표시합니다." = "Shows only the interests you shared during the selected period.";
+"이 기간에 남긴 기록이 없어요." = "You have no entries for this period.";
+
+/* 내 좋아요 전체 기록 */
+"입력 기록" = "My submissions";
+"좋아요한 키워드" = "Liked keywords";
+"전체 기간" = "All time";
+"기간별" = "By period";
+"좋아요한 날짜를 기준으로 모든 지역의 기록을 보여줍니다. 취소한 좋아요는 남지 않습니다." = "Shows likes from all regions by the date you liked them. Unliked items are not retained.";
+"좋아요한 키워드가 아직 없어요." = "No liked keywords yet.";
+"랭킹에서 하트를 누르면 여기에 모입니다." = "Tap a heart in Rankings to save a keyword here.";
+"좋아요 기록" = "Saved likes";
+"지구" = "Globe";
+"참여 국가" = "Active countries";
+"새로고침" = "Refresh";
+"지구를 표시하지 못했어요." = "Couldn't display the globe.";
+"확대" = "Zoom in";
+"축소" = "Zoom out";
+"지구 초기 위치" = "Reset globe position";
+"입력 적음" = "Fewer";
+"입력 많음" = "More";
+"국가별 데이터를 불러오지 못했어요." = "Couldn't load country data.";
+"국가 선택" = "Choose country";
+"국가 검색" = "Search countries";
+"상위 키워드" = "Top keywords";
+"이 나라의 오늘 입력이 아직 없어요." = "No submissions in this country today yet.";
+"국가별 입력 순위" = "Country submission rankings";
+"참여 국가가 아직 없어요." = "No active countries yet.";

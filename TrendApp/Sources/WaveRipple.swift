@@ -4,6 +4,7 @@ import SwiftUI
 /// WAVY 브랜드 컨셉("사람 → 키워드 → 데이터 → 파동")을 시각적으로 표현한다.
 struct WaveRipple: View {
     var color: Color = WavyColors.primary
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isAnimating = false
 
     var body: some View {
@@ -11,7 +12,8 @@ struct WaveRipple: View {
             ripple(delay: 0)
             ripple(delay: 0.2)
         }
-        .onAppear { isAnimating = true }
+        .onAppear { isAnimating = !reduceMotion }
+        .onChange(of: reduceMotion) { _, value in isAnimating = !value }
     }
 
     private func ripple(delay: Double) -> some View {
@@ -21,7 +23,7 @@ struct WaveRipple: View {
             .scaleEffect(isAnimating ? 2.4 : 0.4)
             .opacity(isAnimating ? 0 : 0.7)
             .animation(
-                .easeOut(duration: 0.9).delay(delay).repeatForever(autoreverses: false),
+                reduceMotion ? nil : .easeOut(duration: 0.9).delay(delay).repeatForever(autoreverses: false),
                 value: isAnimating
             )
     }

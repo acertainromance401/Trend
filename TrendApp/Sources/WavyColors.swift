@@ -4,10 +4,15 @@ import UIKit
 /// WAVY 브랜드 컬러 시스템.
 /// 라이트/다크 모드에서 각각 다른 값을 쓰도록 UIColor의 dynamicProvider로 정의한다.
 enum WavyColors {
-    /// 브랜드 포인트 컬러 (#5865F2) — 라이트/다크 공통으로 유지한다.
-    static let primary = Color(uiColor: UIColor(dynamicProvider: { _ in
-        UIColor(red: 0x58 / 255, green: 0x65 / 255, blue: 0xF2 / 255, alpha: 1)
+    /// 브랜드 계열을 유지하며 회백색 배경의 작은 글자는 약간 진하게, 다크에서는 밝게 표시한다.
+    static let primary = Color(uiColor: UIColor(dynamicProvider: { trait in
+        trait.userInterfaceStyle == .dark
+            ? UIColor(red: 0x9A / 255, green: 0xA3 / 255, blue: 0xFF / 255, alpha: 1)
+            : UIColor(red: 0x53 / 255, green: 0x60 / 255, blue: 0xEB / 255, alpha: 1)
     }))
+
+    /// 흰색 텍스트가 올라가는 버튼은 두 테마 모두 진한 브랜드색을 사용한다.
+    static let primaryFill = Color(uiColor: UIColor(red: 0x58 / 255, green: 0x65 / 255, blue: 0xF2 / 255, alpha: 1))
 
     /// 화면 배경. 라이트: 아주 옅은 회백색(#F8F9FC), 다크: 시스템 기본 검정 계열.
     static let background = Color(uiColor: UIColor(dynamicProvider: { trait in
@@ -30,11 +35,11 @@ enum WavyColors {
             : UIColor(red: 0x11 / 255, green: 0x13 / 255, blue: 0x18 / 255, alpha: 1)
     }))
 
-    /// 보조 텍스트 (#8A8F9C 기준, 다크에서는 시스템 세컨더리 라벨).
+    /// 작은 입력 횟수·그래프 설명에도 충분한 대비가 나도록 한 보조 텍스트.
     static let secondaryText = Color(uiColor: UIColor(dynamicProvider: { trait in
         trait.userInterfaceStyle == .dark
             ? UIColor.secondaryLabel
-            : UIColor(red: 0x8A / 255, green: 0x8F / 255, blue: 0x9C / 255, alpha: 1)
+            : UIColor(red: 0x62 / 255, green: 0x69 / 255, blue: 0x77 / 255, alpha: 1)
     }))
 
     /// 순위 상승 (#4CAF7D)

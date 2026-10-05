@@ -1,5 +1,7 @@
 # App Store Connect 등록 정보 (전 세계 배포 기준)
 
+> **2026-09-09 텍스트 원격 저장 완료.** 영어(미국)·한국어·일본어 설명/프로모션 텍스트/키워드/부제와 공통 심사 메모를 App Store Connect에 저장하고 서버 재조회로 확인했다. 정확한 저장값은 [app-store-metadata-20260909.json](app-store-metadata-20260909.json), 최신 배포 상태는 [deployment-status-20260909.md](deployment-status-20260909.md)를 따른다. 빌드·스크린샷 교체는 사용자가 담당하며 심사 제출·회신은 실행하지 않았다. 아래 빌드 12 검증 기록은 당시의 기술 점검 자료다.
+
 앱 이름은 "WAVY"가 단독으로는 이미 사용 중이라 App Store Connect에서 거부되었으나,
 **"WAVY-Today's Wave"**로 확정하여 등록합니다. (앱 내부 `CFBundleDisplayName`은 "WAVY" 그대로 유지 — App Store 상 이름과 홈 화면 표시 이름은 서로 독립적이라 문제 없음)
 
@@ -18,11 +20,11 @@
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 (Name, 30자 이내) | WAVY-Today's Wave |
-| 부제 (Subtitle, 30자 이내) | Today's one-word trend |
+| 영어 부제 (Subtitle, 저장 완료) | Daily interests & saved words |
 | 기본 언어 (Primary Language) | English (U.S.) |
 | 카테고리 (Primary Category) | Social Networking |
 | 카테고리 (Secondary Category, 선택) | Lifestyle |
-| Copyright | `2026 JaeHyun Lim` |
+| Copyright | 점검 시 원격 값: 2026 MardyBum. 권리자 표기는 소유자가 최종 확인 |
 | SKU | `com.trend.app.Trend` |
 | 번들 ID | com.trend.app.Trend |
 
@@ -36,40 +38,20 @@
 | 지원 연락처 이메일 | `acertainromance401@gmail.com` |
 | App Review 담당자 연락처 (이름/전화/이메일) | JaeHyun Lim / (본인 전화번호 입력) / `acertainromance401@gmail.com` |
 
-## 4. App Review 정보 (App Review Information → Notes)
+## 4. App Review 정보 — 실제 저장한 Notes
 
-```text
-This submission uses version 1.0.0, build 11. It addresses the reported issues
-with permission localization and ranking loading feedback.
+[app-store-metadata-20260909.json](app-store-metadata-20260909.json)의 `reviewNotes`가 원격에 저장된 정확한 영어 문안이다(2,882자). 별도 회신 메시지를 발송한 것은 아니다.
 
-- The core interaction intentionally requires one successful daily keyword
-  submission before TODAY'S WAVE is shown. On an iCloud-signed-in device, enter
-  any keyword and tap Submit; the app then immediately opens the ranking for the
-  review device's current country.
-- The ranking reads DailySubmission records from the CloudKit Public Database using
-  the current country and calendar date. Pull down on the ranking to refresh the
-  current and previous day's live counts.
-- After a successful submission, the app transitions to TODAY'S WAVE without
-  waiting for the ranking request. A query error or a request taking longer than
-  15 seconds shows a visible retry state instead of leaving the app loading.
-- The optional App Tracking Transparency prompt is requested before Google Mobile
-  Ads starts. Its usage description is localized through InfoPlist.strings for
-  every language supported by the app, including English.
-- Submitted keywords are anonymous aggregate entries: the app has no profiles,
-  messaging, comments, or way to identify or contact another user. A blocklist
-  and phone-number pattern filter are applied before submission.
-- No account creation or third-party login is required; identity is derived
-  from the device's iCloud account solely to enforce "one submission per day
-  per user."
-- Contains banner ads via Google AdMob (GoogleMobileAds SDK). On a fresh install,
-  when tracking permission has not previously been determined, the App Tracking
-  Transparency (ATT) prompt appears after the app becomes active. The ad SDK does
-  not start and no ad request is made until the ATT response is received.
-```
+- 이전 4.2 피드백에 대응하는 지역 히스토리·개인 입력 기록·좋아요 컬렉션의 용도를 설명한다.
+- iCloud 로그인/네트워크 준비 → 오늘 입력 → 랭킹 좋아요 → 내 기록 검색·기간 탐색 → 지역 히스토리·그래프 확인 순서다.
+- 하루 한 번 입력 제한, 지역·날짜 기준 집계, 입력 횟수와 좋아요의 구분, 신규 계정의 빈 기록을 안내한다.
+- UMP 정보 갱신·필수 양식·필요할 때의 Ad Privacy Settings 진입점·광고 요청 허용 상태와 ATT의 차이를 설명한다. 광고 동의를 앱 기본 기능 이용 조건으로 두지 않는다.
+- 공개 키워드와 iCloud 계정 연결 식별자를 완전 익명이라고 쓰지 않으며, 지원 링크를 신고·사용자 차단 기능으로 포장하지 않는다.
+- 특정 빌드의 업로드/선택/재제출 완료나 4.2 충족을 단정하지 않았다. 심사 메모와 실제 제출할 최신 빌드의 일치는 최종 제출 전 확인한다.
 
 ## 5. 앱 개인정보 보호 (App Privacy / Nutrition Label) 체크리스트
 
-App Store Connect → App Privacy 설문에서 아래와 같이 답변합니다 (`PrivacyInfo.xcprivacy` 선언과 일치):
+아래 표는 내보낸 빌드 12의 앱 및 Google Mobile Ads 매니페스트를 대조한 **검토 초안**이다. App Privacy 답변은 실제 광고 설정·데이터 처리까지 확인해 소유자가 확정해야 하며, 매니페스트만으로 자동 확정되지 않는다. 원격 설문은 이번 작업에서 변경하지 않았다.
 
 | 데이터 유형 | 수집 여부 | 용도 | 사용자 연결 / 추적 |
 | --- | --- | --- | --- |
@@ -80,89 +62,67 @@ App Store Connect → App Privacy 설문에서 아래와 같이 답변합니다 
 | 충돌 데이터 (Crash Data) | 수집함 | 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
 | 성능 데이터 (Performance Data) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
 | 기타 진단 데이터 (Other Diagnostic Data) | 수집함 | 타사 광고, 개발자 광고, 분석 | 사용자 연결: 아니요 / 추적: 아니요 — AdMob |
-| 사용자 ID (User ID, iCloud 기반 익명 식별자) | 수집함 | 앱 기능 — 일일 제출 제한 목적 | 사용자 연결: 예 / 추적: 아니요 |
-| 기타 사용자 콘텐츠 (제출한 키워드 텍스트) | 수집함 | 앱 기능 | 사용자 연결: 예 / 추적: 아니요 |
+| 사용자 ID (User ID, iCloud 계정 연결 식별자) | 수집함 | 앱 기능 — 일일 제출 제한, 본인 제출·좋아요 기록 조회 | 사용자 연결: 예 / 추적: 아니요 |
+| 기타 사용자 콘텐츠 (제출·좋아요한 키워드 및 날짜·지역·좋아요 시각) | 수집함 | 앱 기능 — 집계·개인 기록 | 사용자 연결: 예 / 추적: 아니요 |
 | 정확한 위치, 연락처, 결제 정보 등 | 수집 안 함 | - | - |
 
-- "Data Used to Track You" 섹션: **예** (AdMob 광고 식별자) → ATT 프롬프트 이미 구현됨 (`NSUserTrackingUsageDescription`).
-- "Data Linked to You": 사용자 ID(익명)는 계정에 연결되지만 실명/이메일 등 개인 식별 정보는 아님.
+- 광고 SDK는 Device ID의 추적 이용을 선언한다. ATT 프롬프트 구현만으로 지역별 동의나 App Privacy 검토가 완료되는 것은 아니다.
+- CloudKit ID는 계정에 연결되는 식별자다. 앱이 실명·이메일을 직접 제공받지 않는다는 사실과 완전한 익명성은 다르다.
+- 앱 루트에는 앱이 직접 다루는 User ID·Other User Content를 선언하고, 광고 데이터 선언은 SDK 매니페스트와 함께 검토한다. 과거 문서의 루트 `NSPrivacyTracking=false`/Device ID 충돌 설명은 현재 파일과 일치하지 않는다. SDK 선언을 루트에 중복 추가하지 않는다.
 
 ## 6. 연령 등급 (Age Rating) — 설문 답변표
 
-App Store Connect → App Information → Age Rating → "Set Age Rating" 설문에서 아래 표 그대로 답변하면 됩니다.
-(WAVY-Today's Wave에는 폭력/선정성/도박/공포 등 콘텐츠가 전혀 없고, 유일하게 해당되는 항목은 자유 텍스트 키워드 제출(UGC)뿐입니다.)
-
-| 설문 항목 | 답변 |
-| --- | --- |
-| Cartoon or Fantasy Violence | None |
-| Realistic Violence | None |
-| Prolonged Graphic or Sadistic Realistic Violence | None |
-| Sexual Content or Nudity | None |
-| Graphic Sexual Content or Nudity | None |
-| Profanity or Crude Humor | None |
-| Alcohol, Tobacco, or Drug Use or References | None |
-| Mature/Suggestive Themes | None |
-| Horror/Fear Themes | None |
-| Medical/Treatment Information | None |
-| Gambling and Contests (실제 도박/경품 추첨 기능) | None |
-| Simulated Gambling | None |
-| Unrestricted Web Access (앱 내 웹뷰로 임의 웹사이트 접속 가능 여부) | No |
-| Messaging / User-to-User Communication (1:1 메시지·채팅 기능) | No |
-| **User-Generated Content** (자유 텍스트 게시/공유 기능) | **Yes** |
-| Contests (자체 경품 이벤트 운영 여부) | No |
-
-- 위 답변대로 하면 UGC=Yes 하나만 체크되고 나머지는 전부 None/No이므로, Apple이 자동 산정하는 등급은 보통 **4+ 또는 12+ 수준**에서 결정됩니다 (UGC 단독 항목은 폭력/선정성 항목처럼 자동으로 17+를 강제하지 않으며, 등급은 Apple 시스템이 조합해 산정 — 콘텐츠 필터/신고 기능이 없다는 점이 반영되어 12+로 나올 가능성이 있음).
-- 최종 등급은 App Store Connect가 위 답변을 조합해 자동 계산하므로, 저장 후 표시되는 결과를 그대로 확인하시면 됩니다. 만약 예상보다 높은 등급(17+)이 나오면, 저에게 알려주시면 신고/차단 기능 추가 여부를 함께 검토하겠습니다.
+자유 입력 키워드를 다른 사용자에게 공개하므로 **User-Generated Content는 Yes**다. 다른 콘텐츠 항목을 일괄 None으로 답하거나 4+/12+를 예상해 확정하지 않는다. 실제 허용 콘텐츠, 필터, 신고·운영 체계와 최신 설문 정의를 검토한 뒤 App Store Connect가 산정하는 등급을 확인한다. 연령 등급을 높이는 것만으로 Guideline 1.2의 요구를 대신할 수 없다.
 
 ## 6.5 EU 디지털서비스법(DSA) — Trader 상태 신고
 
-App Store Connect → **Business** (또는 계약/세금/은행 정보 근처) 탭에 "Are you a trader according to the EU Digital Services Act (DSA)?" 질문이 있습니다.
-전 세계(EU 포함) 배포를 선택하셨으므로 이 항목을 반드시 답변해야 EU 스토어에 노출됩니다.
+EU 배포 전 소유자가 실제 활동과 Apple의 공식 안내를 기준으로 신고 상태를 확인해야 한다. **개인 계정이거나 사업자등록이 없다는 이유만으로 Not a trader를 권장하지 않는다.** 광고 수익, 배포 목적 등 실제 사정을 고려해야 하는 법적 자기신고이며 이번 작업에서 대신 결정하거나 변경하지 않았다.
 
-**Apple의 Trader 정의**: 자신의 사업(trade)·직업(profession) 목적으로 계약 상대방에게 행위하는 자연인 또는 법인.
+## 7. 이전 기능 명세형 문안 — 보관용
 
-| 본인 상황 | 참고 |
-| --- | --- |
-| Apple Developer 계정: **Individual(개인)** | 사업자 등록 없이 개인 자격으로 앱을 배포 |
-| 수익 모델: **AdMob 배너 광고** | 광고 수익이 있다는 사실만으로 자동으로 Trader가 되는 것은 아니며, Apple은 "사업/직업 목적의 상거래 행위 여부"를 기준으로 함 |
-| 사업자등록/법인 없음 | 일반적으로 **비사업자(Not a trader)**로 신고하는 것이 개인 개발자의 통상적인 케이스 |
-
-- 이 판단은 **법적 자기신고**이므로 최종 결정은 본인이 해야 합니다. 대체로 "사업자 등록 없이 개인 명의로, 부업/취미 성격으로 앱을 배포하고 AdMob 광고 수익만 있는 경우" → **"No, I am not a trader"**로 답변하는 개인 개발자가 많습니다.
-- **"Not a trader"**로 답변하면: EU 상거래자 의무(사업자명·주소·연락처 등 추가 공개 정보) 없이 배포 가능.
-- **"Trader"**로 답변하면: 상호명, 사업자 주소, 이메일/전화, 사업자등록번호 등 추가 정보를 입력해야 하며, 이 정보가 EU 소비자에게 공개됩니다.
-- 나중에 사업자 등록을 하거나 매출이 커지면 이 설정은 App Store Connect에서 언제든 변경 가능합니다.
-
-## 7. 설명 / 키워드 / 홍보 텍스트 — 언어별
+> **아래 설명·홍보 문구는 최신 저장본이 아니다.** 2026-09-09 후속 요청으로 3개 언어를 사용자 경험 중심으로 개정하고 원격 저장을 검증했다. 현재 문안은 [app-store-metadata-20260909.json](app-store-metadata-20260909.json)의 `localizations`를 사용한다. 한국어 설명은 “오늘은 무엇에 마음이 갔나요?”로 시작한다. 부제·키워드·심사 메모는 이번 개정에서 유지했다.
 
 ### 🇺🇸 English (Primary)
 
 #### Description
 
 ```text
-Leave today's one keyword — see what the world is thinking about right now.
+Record one interest each day. Revisit the words that caught your attention.
 
-WAVY-Today's Wave is a minimalist ranking app that shows the keyword people
-care about most, updated in real time throughout the day.
+WAVY-Today's Wave connects a daily keyword with regional submission history
+and your own record of interests.
 
-- Submit exactly one keyword per day
-- See today's Top keywords ranked in real time
-- Instantly find out where your keyword ranks
-- Track rank changes (▲▼) compared to yesterday
-- No sign-up — just start with your iCloud account
+- Today: submit one keyword per day using your iCloud account.
+- Rankings: after submitting, see today's keywords for your device's region.
+  Submission counts and likes are shown separately. Pull down to refresh.
+- History: explore weeks, months, and years. Search keywords and open charts
+  showing submission counts by day or month, not changes in rank.
+- My log: revisit your own submissions by week, month, or year.
+- Liked keywords: browse retained likes across all dates and regions, search
+  them, or filter by period. Canceled likes are not retained.
+- Comfortable viewing: system light and dark appearance, larger text support,
+  and 10 interface languages.
 
-No clutter, no feed, no likes. Just one word, once a day.
+Before today's submission, community history is available through yesterday.
+Community content depends on actual participation and may be empty. Personal
+lists begin empty and grow as you submit keywords and like them.
+
+CloudKit features require an internet connection. Submitting and retrieving
+personal records require an iCloud account. No separate WAVY registration is
+needed. Keywords are public; do not submit private information. Daily
+submissions cannot be edited. Contains banner advertising.
 ```
 
 #### Keywords (100 chars max, comma-separated, no spaces)
 
 ```text
-trend,keyword,ranking,today,wave,realtime,poll,interest,viral,daily
+keyword,ranking,interests,daily,history,journal,likes,region,trends,wavy
 ```
 
 #### Promotional Text (170 chars max)
 
 ```text
-What's everyone thinking about right now? Check today's Top keyword ranking on WAVY.
+Record a daily interest, explore your region's history, and revisit the words you liked—all in one place.
 ```
 
 ### 🇰🇷 한국어 (Korean)
@@ -170,30 +130,39 @@ What's everyone thinking about right now? Check today's Top keyword ranking on W
 #### 설명
 
 ```text
-매일 딱 하나의 키워드로 지금 이 순간 가장 관심 있는 것을 남겨보세요.
+하루 하나의 관심사를 남기고, 나의 취향이 쌓이는 과정을 돌아보세요.
 
-WAVY-Today's Wave는 오늘 하루, 사람들이 가장 많이 생각하는 키워드가 무엇인지 실시간으로 보여주는
-초미니멀 랭킹 앱입니다.
+WAVY-Today's Wave는 매일의 키워드, 지역별 입력 기록, 나의 관심사를 연결합니다.
 
-- 하루에 딱 한 번, 키워드 하나만 입력
-- 실시간으로 집계되는 오늘의 TOP 키워드 랭킹
-- 내가 남긴 키워드가 몇 위인지 바로 확인
-- 어제 대비 순위 변동(▲▼) 표시
-- 회원가입 없이 iCloud 계정으로 바로 시작
+- 오늘: iCloud 계정으로 하루에 키워드 하나를 제출하세요.
+- 랭킹: 제출 후 기기 지역의 오늘 순위를 확인하세요. 입력 횟수와 좋아요를 구분하며,
+  당겨서 새로고침할 수 있습니다.
+- 히스토리: 주·월·년별로 키워드를 검색하고 날짜별·월별 입력 횟수 그래프를 살펴보세요.
+  그래프는 순위 변화나 좋아요 수가 아닌 입력 횟수입니다.
+- 내 기록: 내가 남긴 키워드를 주·월·년별로 돌아보세요.
+- 좋아요한 키워드: 모든 날짜·지역의 유지 중인 좋아요를 모아 보고 검색하거나 기간으로
+  필터링하세요. 취소한 좋아요는 남지 않습니다.
+- 편안한 화면: 시스템 라이트·다크 모드, 큰 글자, 10개 언어 UI를 지원합니다.
 
-복잡한 설정 없이, 오늘 당신의 관심사를 한 단어로 남겨보세요.
+오늘 제출 전에는 어제까지의 지역 히스토리를 볼 수 있습니다. 지역 콘텐츠는 실제 참여에
+따라 달라지며 기록이 없을 수 있습니다. 개인의 기록은 처음에는 비어 있고 직접 입력하거나
+좋아요할 때 쌓입니다.
+
+CloudKit 기능에는 인터넷 연결이 필요하며, 제출과 개인 기록 조회에는 iCloud 계정이
+필요합니다. 별도 WAVY 회원가입은 없습니다. 키워드는 공개되므로 개인정보를 입력하지
+마세요. 하루 입력은 수정할 수 없습니다. 배너 광고가 포함됩니다.
 ```
 
 #### 키워드
 
 ```text
-웨이비,트렌드,키워드,랭킹,오늘,관심사,실시간,인기검색어,화제,투표
+웨이비,관심사,키워드,기록,히스토리,랭킹,좋아요,일상,트렌드,취향
 ```
 
 #### 홍보 텍스트
 
 ```text
-지금 이 순간 사람들이 가장 관심있는 키워드는? 오늘의 WAVY에서 확인하세요.
+매일의 관심사, 우리 지역의 기록, 좋아요한 키워드까지. 오늘 남긴 한 단어에서 나의 취향을 돌아보세요.
 ```
 
 ### 🇯🇵 日本語 (Japanese)
@@ -201,55 +170,74 @@ WAVY-Today's Wave는 오늘 하루, 사람들이 가장 많이 생각하는 키�
 #### 説明
 
 ```text
-今日のたった一言で、今この瞬間みんなが気にしていることを残そう。
+毎日ひとつの関心を記録して、心に留まった言葉を振り返りましょう。
 
-WAVY-Today's Waveは、その日に人々が最も多く考えているキーワードをリアルタイムで
-見せるミニマルなランキングアプリです。
+WAVY-Today's Waveは、毎日のキーワード、地域の投稿履歴、自分の関心をつなぎます。
 
-- 1日に1回だけ、キーワードを1つ入力
-- リアルタイムで集計される今日のTOPキーワードランキング
-- 自分のキーワードが何位かすぐ確認
-- 昨日との順位変動(▲▼)を表示
-- 会員登録不要、iCloudアカウントですぐ開始
+- 今日：iCloudアカウントで1日1回、キーワードを投稿。
+- ランキング：投稿後に端末の地域の今日のランキングを確認。投稿数といいねを
+  分けて表示し、下に引いて更新できます。
+- 履歴：週・月・年でキーワードを検索し、日別・月別の投稿数をグラフで確認。
+  グラフは順位の変化やいいね数ではなく、投稿数を表します。
+- マイログ：自分の投稿を週・月・年ごとに振り返れます。
+- いいねしたキーワード：全期間・全地域の現在も保持されているいいねを一覧で
+  確認し、検索や期間フィルターを使えます。取り消したいいねは残りません。
+- 見やすい画面：端末のライト・ダーク設定、大きな文字、10言語のUIに対応。
 
-複雑な設定なしに、今日のあなたの関心を一言で残してみましょう。
+今日の投稿前は、昨日までの地域の履歴を閲覧できます。地域の内容は実際の利用状況に
+よって異なり、記録がない場合もあります。個人の履歴は最初は空で、投稿やいいねに
+応じて増えていきます。
+
+CloudKitの機能にはインターネット接続が必要です。投稿と個人履歴の取得には
+iCloudアカウントが必要ですが、WAVY独自の会員登録はありません。キーワードは
+公開されるため、個人情報を入力しないでください。1日の投稿は編集できません。
+バナー広告が含まれます。
 ```
 
 #### キーワード
 
 ```text
-トレンド,キーワード,ランキング,今日,ウェーブ,リアルタイム,投票,話題,検索,人気
+キーワード,関心,記録,履歴,ランキング,いいね,毎日,トレンド,地域
 ```
 
 #### プロモーションテキスト
 
 ```text
-今この瞬間、みんなが一番気にしているキーワードは？WAVYで今すぐチェック。
+毎日の関心、地域の履歴、いいねした言葉をひとつの場所に。今日のひとことから、自分の関心を振り返りましょう。
 ```
 
-> 나머지 7개 언어(zh-Hans, es, fr, de, pt-BR, ru, ar)는 앱 내 UI(`Localizable.strings`)는 이미 번역되어 있으나,
+> 나머지 7개 언어(zh-Hans, es, fr, de, pt-BR, ru, ar)는 앱 내 UI는 번역되어 있으나,
 > App Store Connect 메타데이터(설명/키워드/홍보 텍스트)는 선택 사항입니다. 필요 시 동일한 톤으로 추가 번역 요청하면 됩니다.
 
 ## 8. 스크린샷
 
-- App Store 업로드용 6.5인치 PNG 3장:
-  - `WAVY-AppStore-01-One-Word.png`
-  - `WAVY-AppStore-02-Your-Wave.png`
-  - `WAVY-AppStore-03-Todays-Wave.png`
-- 세 파일 모두 1284×2778 RGB PNG이며, 실제 앱 UI가 각 이미지 높이의 100%, 74.5%, 74.8%를 차지한다.
-- 합본 광고 포스터 PDF: `docs/WAVY-App-Store-Posters-6.5.pdf` (3페이지). App Store Connect에는 PDF가 아니라 위 PNG 3장을 순서대로 업로드한다.
-- 6.7"/6.5" 디스플레이 슬롯에 업로드. 6.9"(iPhone 16 Pro Max) 슬롯이 별도로 필수 요구되는 경우, 같은 시뮬레이터로 1320×2868 사이즈를 추가로 준비.
+- 최신 패키지: [app-store-upload-ready/20260909-build12/README.md](app-store-upload-ready/20260909-build12/README.md).
+- 한국어·영어·일본어 각 6장, 총 18장. 모두 1284×2778 RGB PNG, 알파 채널 없음.
+- 오늘·랭킹·지역 히스토리·키워드 상세·내 입력 기록·좋아요 전체 기록의 실제 UI를 사용했다.
+- 모든 이미지에 예시 데이터임을 명시했다. 실제 사용자 수나 Production 활동량이라고 주장하지 않는다.
+- 6.9형 세트가 없는 iPhone 앱의 6.5형 슬롯에 사용할 수 있다. iPad 네이티브 화면이 아니다.
+- 점검 시 원격 영어 슬롯에는 예전 이미지 4개와 동영상 3개가 있었다. 2026-09-09 후속 지시에 따라 스크린샷 교체는 사용자가 담당한다. 설명 작업에서는 원격 미디어 교체·동영상 수정은 하지 않았다.
 
 ## 9. 최종 제출 전 체크리스트
 
 - [x] App Store Connect 앱 이름 확정: WAVY-Today's Wave
-- [ ] Guideline 1.2 대응: 랭킹 키워드 신고 기능 및 신고 처리 절차 제공
-- [ ] 앱 내부에서 개인정보처리방침과 지원 연락처에 접근 가능하도록 제공
-- [ ] 위 App Privacy 설문 답변 입력
-- [ ] 연령 등급 설문에서 User-Generated Content = Yes로 답변
-- [x] CloudKit Production에서 `DailySubmission.countryCode`와 `DailySubmission.dateKey`를 Queryable로 확인하고, 제출 후 국가별 순위용 샘플 데이터를 준비
+- [x] 앱 내부 개인정보처리방침·지원 링크 추가
+- [x] 주·월·년 개인/지역 기록 및 전체 좋아요 조회·검색 구현
+- [x] 10개 언어 128개 키 문법·키 일치·포맷 검사
+- [x] 20개 단위 + 8개 작은 iPhone UI 회귀, iPad 호환 UI 3개 통과
+- [x] 빌드 12 실기기 설치·실행, Release Archive 및 로컬 배포 IPA 생성
+- [x] Production의 확인 대상 Queryable 인덱스와 본인 좋아요 Write 권한 점검
+- [ ] **4.2: 신규 사용자가 실제 이용할 수 있는 콘텐츠·지속적 효용 확인**
+- [ ] **1.2: 콘텐츠별 신고·처리 및 악성 사용자 차단 체계 보완**
+- [ ] TestFlight 빌드 12에서 Production 신규 계정·좋아요·일일 경계·오류 흐름 검증
+- [ ] 공개 개인정보처리방침 배포, 연락처·보존/삭제 운영 확정
+- [ ] 실제 광고 동작·지역별 동의 및 App Privacy 답변 최종 확인
+- [ ] 실제 UGC·운영 방식에 맞는 연령 등급 설문 확인
 - [ ] EU DSA Trader 상태 신고 (Business 탭)
-- [x] Review Notes에 4번 항목 반영
-- [ ] 스크린샷 업로드 (6.7"/6.5" 필수, 6.9" 요구 시 추가)
-- [x] 빌드 선택 (버전 1.0.0, 빌드 11)
-- [ ] 가격: 무료, 배포 국가: 전체
+- [x] 잘못된 기존 설명(좋아요 없음·전 세계 실시간·완전 익명) 수정, 3개 언어 설명/홍보/키워드/부제 저장
+- [x] 최신 기능·UMP 동작에 맞는 Review Notes 저장 및 서버 재조회 확인
+- [ ] 스크린샷·동영상 정합성 확인 및 교체 (사용자 담당)
+- [ ] UMP 포함 최신 빌드 업로드·선택 (사용자 담당, 빌드 12 업로드는 별도 완료 기록)
+- [ ] 가격·배포 국가·권리자 표기 최종 확인
+- [ ] 위 미완료 항목 처리 후 소유자 승인으로 심사 제출
+

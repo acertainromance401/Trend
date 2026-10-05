@@ -24,3 +24,151 @@
 "아래로 당겨 다시 시도해주세요." = "Puxe para baixo para tentar novamente.";
 "아직 오늘의 파도가 없어요." = "Ainda não há tendências hoje.";
 "첫 번째 키워드를 남겨보세요." = "Compartilhe a primeira palavra-chave.";
+
+/* 탐색 및 섹션 제목 */
+"See what's moving." = "Veja o que está em alta.";
+"랭킹" = "Classificação";
+"히스토리" = "Histórico";
+"입력량" = "Envios";
+"좋아요" = "Curtidas";
+"MY HISTORY" = "Meu histórico";
+"TREND HISTORY" = "Histórico de interesses";
+"YOUR WAVE" = "Seu interesse";
+"TODAY'S WAVE" = "Classificação de hoje";
+"LIKE WAVE" = "Classificação por curtidas";
+"NEW" = "Novo";
+
+/* 기록 및 기간 */
+"아직 제출 기록이 없어요." = "Você ainda não enviou nada.";
+"이번 주" = "Esta semana";
+"이번 달" = "Este mês";
+"올해" = "Este ano";
+
+/* 로딩 및 오류 */
+"다시 시도" = "Tentar novamente";
+"불러오는 중" = "Carregando…";
+"기록을 불러오지 못했어요." = "Não foi possível carregar o histórico.";
+"현재 지역의 기록이 아직 없어요." = "Ainda não há histórico para a região atual.";
+"좋아요를 저장하지 못했어요. 다시 시도해주세요." = "Não foi possível salvar sua curtida. Tente novamente.";
+"좋아요를 불러오지 못했어요." = "Não foi possível carregar as curtidas.";
+"일부 데이터를 갱신하지 못했어요. 마지막으로 불러온 내용을 표시합니다." = "Não foi possível atualizar alguns dados. Os últimos dados carregados estão sendo exibidos.";
+
+/* 관심사 제출 및 순위 */
+"키워드는 40자 이내로 입력해주세요." = "Digite uma palavra-chave com até 40 caracteres.";
+"순위를 확인하려면 오늘의 관심사를 먼저 남겨주세요." = "Compartilhe primeiro seu interesse de hoje para ver a classificação.";
+"관심사 남기기" = "Compartilhar um interesse";
+"오늘의 관심사" = "Seu interesse de hoje";
+"순위 유지" = "Mesma posição";
+"신규 진입" = "Nova entrada";
+
+/* 정보 및 키워드 관리 */
+"개인정보 처리방침" = "Política de privacidade";
+"문의 및 신고" = "Contato e denúncias";
+"광고 개인정보 설정" = "Ajustes de privacidade dos anúncios";
+"광고 개인정보 설정을 불러오지 못했어요. 앱은 계속 사용할 수 있어요." = "Não foi possível carregar os ajustes de privacidade dos anúncios. Você pode continuar usando o app.";
+"닫기" = "Fechar";
+"정보" = "Informações";
+"기기 지역 설정을 기준으로 집계합니다." = "Os dados são agrupados conforme a região definida no dispositivo.";
+"선택한 기간의 제출 수로 집계합니다." = "A contagem considera os envios no período selecionado.";
+"기록이 아직 없어요." = "Ainda não há registros.";
+"오늘의 제출이 집계에 반영되기를 기다리고 있어요." = "Aguardando a inclusão do envio de hoje na contagem.";
+"숨긴 키워드 복원" = "Mostrar palavras-chave ocultas";
+"키워드 숨기기" = "Ocultar palavra-chave";
+"키워드 신고" = "Denunciar palavra-chave";
+"이 기기에서만 숨깁니다." = "Oculta apenas neste dispositivo.";
+"문의 내용을 메일로 보내주세요." = "Envie sua mensagem por e-mail.";
+"완료" = "Concluído";
+
+/* 접근성 및 표시 형식 (문자열 인자) */
+"rank_accessibility_format" = "Posição %@";
+"likes_accessibility_format" = "Curtidas: %@";
+"submissions_accessibility_format" = "Envios: %@";
+"like_keyword_format" = "Curtir %@";
+"unlike_keyword_format" = "Descurtir %@";
+"rank_up_format" = "Posições ganhas: %@";
+"rank_down_format" = "Posições perdidas: %@";
+"region_daily_format" = "%@ · %@";
+"character_count_format" = "%@/%@";
+"count_like_format" = "%@ ♥";
+
+/* 하단 탐색 및 기간별 히스토리 */
+"오늘" = "Hoje";
+"내 기록" = "Meu diário";
+"전체 키워드 히스토리" = "Histórico de todas as palavras-chave";
+"주" = "Semana";
+"월" = "Mês";
+"년" = "Ano";
+"기간 선택" = "Selecionar período";
+"이전 기간" = "Período anterior";
+"다음 기간" = "Próximo período";
+"전체 제출" = "Total de envios";
+"키워드" = "Palavras-chave";
+"기간별 흐름" = "Evolução por período";
+"전체 키워드" = "Todas as palavras-chave";
+"키워드 검색" = "Buscar palavras-chave";
+"검색 지우기" = "Limpar pesquisa";
+"검색 결과가 없어요." = "Nenhum resultado encontrado.";
+"다른 기간을 선택해보세요." = "Tente selecionar outro período.";
+"키워드를 누르면 변화 흐름을 볼 수 있어요." = "Toque em uma palavra-chave para ver sua evolução.";
+"날짜별 기록" = "Histórico por data";
+"내가 남긴 관심사를 시간순으로 확인하세요." = "Veja os interesses que você compartilhou em ordem cronológica.";
+"주간은 월요일부터 일요일까지입니다." = "A semana vai de segunda-feira a domingo.";
+"오늘의 기록은 관심사를 남긴 뒤 확인할 수 있어요." = "Você poderá ver o registro de hoje depois de compartilhar seu interesse.";
+"미리보기 데이터" = "Dados de pré-visualização";
+
+/* 집계 기준 및 그래프 설명 */
+"오늘 입력" = "Envios de hoje";
+"오늘 총 입력" = "Total de envios de hoje";
+"오늘 키워드" = "Palavras-chave de hoje";
+"랭킹 집계 기준" = "Como a classificação é calculada";
+"같은 키워드는 오늘 입력 횟수를 합쳐 한 줄로 표시합니다. 과거 입력은 히스토리에만 포함됩니다." = "Os envios de hoje da mesma palavra-chave são somados em uma única linha. Envios anteriores aparecem apenas no histórico.";
+"순위 변화는 어제와 비교합니다. 어제 순위가 없으면 오늘 진입으로 표시됩니다." = "As mudanças de posição são comparadas com ontem. Se a palavra-chave não tinha posição ontem, ela aparece como “Entrada de hoje”.";
+"오늘 진입" = "Entrada de hoje";
+"어제 대비" = "Em relação a ontem";
+"전체 키워드 입력 추이" = "Evolução dos envios de todas as palavras-chave";
+"이 지역에서 모든 키워드가 입력된 횟수입니다. 순위나 좋아요 수가 아닙니다." = "Mostra quantas vezes todas as palavras-chave foram enviadas nesta região, não posições nem curtidas.";
+"막대 하나는 하루 동안의 입력 횟수입니다." = "Cada barra mostra o número de envios de um dia.";
+"막대 하나는 한 달 동안의 입력 횟수입니다." = "Cada barra mostra o número de envios de um mês.";
+"이 키워드가 입력된 횟수만 보여줍니다. 순위 변화 그래프가 아닙니다." = "Mostra apenas quantas vezes esta palavra-chave foi enviada, não mudanças de posição.";
+"키워드 입력 추이" = "Evolução dos envios da palavra-chave";
+"입력 횟수" = "Número de envios";
+"날짜" = "Data";
+"막대를 누르면 정확한 횟수를 볼 수 있어요." = "Toque em uma barra para ver o número exato de envios.";
+"전체 입력" = "Total de envios";
+"키워드 종류" = "Palavras-chave distintas";
+"목록 끝" = "Fim da lista";
+"과거 입력 수는 오늘 순위에 포함되지 않습니다." = "Envios anteriores não contam para a classificação de hoje.";
+"입력 추이 및 날짜별 횟수" = "Evolução dos envios e contagem por data";
+"today_input_count_format" = "Envios de hoje: %@";
+"input_count_format" = "Envios: %@";
+"history_data_through_format" = "Registros até %@";
+
+/* 내 기록 기간별 탐색 */
+"선택한 기간에 내가 남긴 관심사만 표시합니다." = "Mostra apenas os interesses que você compartilhou no período selecionado.";
+"이 기간에 남긴 기록이 없어요." = "Você não tem registros neste período.";
+
+/* 내 좋아요 전체 기록 */
+"입력 기록" = "Meus envios";
+"좋아요한 키워드" = "Palavras curtidas";
+"전체 기간" = "Todo o histórico";
+"기간별" = "Por período";
+"좋아요한 날짜를 기준으로 모든 지역의 기록을 보여줍니다. 취소한 좋아요는 남지 않습니다." = "Mostra curtidas de todas as regiões pela data em que você curtiu. Curtidas desfeitas não são mantidas.";
+"좋아요한 키워드가 아직 없어요." = "Você ainda não curtiu palavras-chave.";
+"랭킹에서 하트를 누르면 여기에 모입니다." = "Toque em um coração na classificação para salvar uma palavra aqui.";
+"좋아요 기록" = "Curtidas salvas";
+"지구" = "Globo";
+"참여 국가" = "Países ativos";
+"새로고침" = "Atualizar";
+"지구를 표시하지 못했어요." = "Não foi possível exibir o globo.";
+"확대" = "Ampliar";
+"축소" = "Reduzir";
+"지구 초기 위치" = "Redefinir posição do globo";
+"입력 적음" = "Menos";
+"입력 많음" = "Mais";
+"국가별 데이터를 불러오지 못했어요." = "Não foi possível carregar os dados por país.";
+"국가 선택" = "Escolher país";
+"국가 검색" = "Buscar países";
+"상위 키워드" = "Principais palavras-chave";
+"이 나라의 오늘 입력이 아직 없어요." = "Ainda não há envios deste país hoje.";
+"국가별 입력 순위" = "Ranking de envios por país";
+"참여 국가가 아직 없어요." = "Ainda não há países ativos.";
